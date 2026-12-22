@@ -146,8 +146,8 @@ link('Sign in with email OTP', 'email', async email => {
   }
   return res;
 });
-link('Forgot password?', 'recovery', email => sb.auth.resetPasswordForEmail(email));
-link('Resend verification code', 'email', email => sb.auth.resend({ type: 'signup', email }));
+link('Forgot password?', 'recovery', email => sb.auth.resetPasswordForEmail(email, { redirectTo: HERE }));
+link('Resend verification code', 'email', email => sb.auth.resend({ type: 'signup', email, options: { emailRedirectTo: HERE } }));
 document.querySelector('.auth-divider').nextElementSibling.textContent = 'Your account and listings are stored securely with Supabase.';
 
 // Screen shown after clicking the reset-password email
