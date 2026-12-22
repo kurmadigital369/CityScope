@@ -1,5 +1,5 @@
 // CityScope backend (Supabase). Fill in these two values from your project's API settings.
-const SB_URL = 'https://awjpgsrglduwozjiazlu.supabase.co';
+const SB_URL = 'https://awjpgsrglduwozjiazlu.supabase.co/rest/v1/';
 const SB_KEY = 'sb_publishable_mawVq36W_ZQmJeiKD1f0ZQ_lV2yQekr'; // never the secret / service_role key
 
 
@@ -138,7 +138,14 @@ const link = (text, type, send) => {
   };
   document.getElementById('auth-form').appendChild(b);
 };
-link('Sign in with email OTP', 'email', email => sb.auth.signInWithOtp({ email, options: { shouldCreateUser: false } }));
+link('Sign in with email OTP', 'email', async email => {
+  const res = await sb.auth.signInWithOtp({ email, options: { shouldCreateUser: false } });
+  if (res.error?.code === 'otp_disabled' || /signups not allowed/i.test(res.error?.message || '')) {
+    switchAuthTab('signup');
+    return { error: { message: 'No account found for this email. Please create one first.' } };
+  }
+  return res;
+});
 link('Forgot password?', 'recovery', email => sb.auth.resetPasswordForEmail(email));
 link('Resend verification code', 'email', email => sb.auth.resend({ type: 'signup', email }));
 document.querySelector('.auth-divider').nextElementSibling.textContent = 'Your account and listings are stored securely with Supabase.';
