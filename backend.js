@@ -30,15 +30,14 @@ function dropListing(id) {
 }
 
 async function loadListings() {
-  const { data, error } = await sb.from('listings').select('id,owner,owner_name,data,approved,paid_until,created_at').order('id');
+  const { data, error } = await sb.from('listings').select('id,owner,owner_name,data,approved').order('id');
   if (error) return showToast('Could not load listings', error.message, 'warning');
   businesses.filter(b => b.dbId).forEach(b => dropListing(b.id));
-  const today = new Date().toLocaleDateString('en-CA');
   data.forEach(row => {
     const slot = findFreeBlockSlot(); if (!slot) return;
     const d = row.data, hours = {};
     DAYS.forEach(k => hours[k] = clean(d.hours?.[k] || 'Closed'));
-    const status = !row.approved ? ' (awaiting approval)' : row.paid_until < today ? ' (expired)' : '';
+    const status = row.approved ? '' : ' (awaiting approval)';
     const biz = { id: 1000000 + row.id, dbId: row.id, owner: row.owner,
       ownerName: clean(row.owner_name) + status,
       name: clean(d.name), category: d.category, desc: clean(d.desc), phone: clean(d.phone),
