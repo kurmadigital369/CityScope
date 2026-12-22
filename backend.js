@@ -30,15 +30,17 @@ function dropListing(id) {
 }
 
 async function loadListings() {
-  const { data, error } = await sb.from('listings').select('*').order('id');
+  const { data, error } = await sb.from('listings').select('id,owner,owner_name,data,approved,paid_until,created_at').order('id');
   if (error) return showToast('Could not load listings', error.message, 'warning');
   businesses.filter(b => b.dbId).forEach(b => dropListing(b.id));
+  const today = new Date().toLocaleDateString('en-CA');
   data.forEach(row => {
     const slot = findFreeBlockSlot(); if (!slot) return;
     const d = row.data, hours = {};
     DAYS.forEach(k => hours[k] = clean(d.hours?.[k] || 'Closed'));
+    const status = !row.approved ? ' (awaiting approval)' : row.paid_until < today ? ' (expired)' : '';
     const biz = { id: 1000000 + row.id, dbId: row.id, owner: row.owner,
-      ownerName: clean(row.owner_name) + (row.approved ? '' : ' (awaiting approval)'),
+      ownerName: clean(row.owner_name) + status,
       name: clean(d.name), category: d.category, desc: clean(d.desc), phone: clean(d.phone),
       address: clean(d.address), website: safeUrl(d.website), icon: clean(d.icon), hours, rating: 0, reviews: 0, open: false,
       height: Math.min(6, Math.max(2.5, +d.height || 3)),
@@ -103,7 +105,7 @@ window.addEventListener('submit', async e => {
     closeAuthModal(); codeBox(email, 'email');
   } else {
     const { error } = await sb.auth.signInWithPassword({ email, password });
-    if (error?.code === 'email_not_confirmed') { await sb.auth.resend({ type: 'signup', email }); closeAuthModal(); return codeBox(email, 'email'); }
+    if (error?.code === 'email_not_confirmed') { await sb.auth.resend({ type: 'signup', email, options: { emailRedirectTo: HERE } }); closeAuthModal(); return codeBox(email, 'email'); }
     if (error) return showAuthError(error.message);
     closeAuthModal(); showToast('Welcome Back!', 'You are signed in.');
   }
