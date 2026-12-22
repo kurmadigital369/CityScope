@@ -1,5 +1,5 @@
 // CityScope backend (Supabase). Fill in these two values from your project's API settings.
-const SB_URL = 'https://awjpgsrglduwozjiazlu.supabase.co/rest/v1/';
+const SB_URL = 'https://awjpgsrglduwozjiazlu.supabase.co';
 const SB_KEY = 'sb_publishable_mawVq36W_ZQmJeiKD1f0ZQ_lV2yQekr'; // never the secret / service_role key
 
 
