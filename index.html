@@ -1,19 +1,4 @@
-
-                        <!DOCTYPE html>
-                        <html lang="en">
-                        <head>
-                            <meta charset="UTF-8">
-                            <meta name="viewport" content="width=device-width, initial-scale=1.0">
-              <style>
-                body {
-                  background-color: white; /* Ensure the iframe has a white background */
-                }
-
-                
-              </style>
-                        </head>
-                        <body>
-                            <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en-IN">
 <head>
 <meta charset="UTF-8">
@@ -37,7 +22,7 @@
 <meta name="ICBM" content="16.5062, 80.6480">
 <link rel="canonical" href="https://kurmadigital369.github.io/CityScope3d/">
 
-<!-- Open Graph -->
+
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="CityScope 3D">
 <meta property="og:title" content="CityScope 3D – Local Business Directory in Vijayawada">
@@ -49,7 +34,7 @@
 <meta property="og:image:alt" content="CityScope 3D interactive business directory">
 <meta property="og:locale" content="en_IN">
 
-<!-- Twitter -->
+
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@cityscope3d">
 <meta name="twitter:creator" content="@cityscope3d">
@@ -57,11 +42,11 @@
 <meta name="twitter:description" content="Explore local businesses on an interactive 3D city map.">
 <meta name="twitter:image" content="https://kurmadigital369.github.io/CityScope3d/og-image.jpg">
 
-<!-- Favicon -->
+
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🏙%3C/text%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🏙%3C/text%3E%3C/svg%3E">
 
-<!-- Structured Data -->
+
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -665,7 +650,7 @@ const QUALITY = {
   particleCount: isLowEnd ? 150 : (isMobile ? 300 : 500),
   treeDensity: isLowEnd ? 0.2 : (isMobile ? 0.5 : 0.8),
   windowDetail: !isLowEnd,
-  trafficLightCorners: isLowEnd ? 2 : 4,
+  trafficLightCorners: 4,
   enableShadows: !isLowEnd
 };
 
@@ -953,11 +938,13 @@ function createGround() {
   if(!isLowEnd) { const gridHelper = new THREE.GridHelper(80, 40, 0x1a1a3a, 0x111128); gridHelper.position.y = 0.01; scene.add(gridHelper); }
 }
 
+// FIXED: Zebra crossings always visible on mobile/tablet
 function createRoadNetwork() {
   const roadMat = new THREE.MeshStandardMaterial({ color: 0x1a1a2e, roughness: 0.85 });
   const sidewalkMat = new THREE.MeshStandardMaterial({ color: 0x2a2a45, roughness: 0.9 });
-  const crosswalkMat = new THREE.MeshBasicMaterial({ color: 0xeeeeee, transparent: true, opacity: 0.5 });
-  const lineMat = new THREE.MeshBasicMaterial({ color: 0xfbbf24, transparent: true, opacity: 0.4 });
+  const crosswalkMat = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.7 });
+  const lineMat = new THREE.MeshBasicMaterial({ color: 0xfbbf24, transparent: true, opacity: 0.6 });
+  
   GRID_ROADS_Z.forEach(z => {
     const road = new THREE.Mesh(new THREE.PlaneGeometry(60, ROAD_WIDTH), roadMat);
     road.rotation.x = -Math.PI / 2; road.position.set(0, 0.02, z);
@@ -965,8 +952,16 @@ function createRoadNetwork() {
     scene.add(road);
     const sw1 = new THREE.Mesh(new THREE.PlaneGeometry(60, 0.8), sidewalkMat); sw1.rotation.x = -Math.PI / 2; sw1.position.set(0, 0.04, z - ROAD_WIDTH/2 - 0.4); scene.add(sw1);
     const sw2 = new THREE.Mesh(new THREE.PlaneGeometry(60, 0.8), sidewalkMat); sw2.rotation.x = -Math.PI / 2; sw2.position.set(0, 0.04, z + ROAD_WIDTH/2 + 0.4); scene.add(sw2);
-    if(!isLowEnd) { for(let x = -28; x < 28; x += 1.5) { let atInt = false; GRID_ROADS_X.forEach(ix => { if(Math.abs(x - ix) < 2) atInt = true; }); if(atInt) continue; const dash = new THREE.Mesh(new THREE.PlaneGeometry(0.8, 0.06), lineMat); dash.rotation.x = -Math.PI / 2; dash.position.set(x, 0.03, z); scene.add(dash); } }
+    // Center dashed line - always visible
+    for(let x = -28; x < 28; x += 2) {
+      let atInt = false;
+      GRID_ROADS_X.forEach(ix => { if(Math.abs(x - ix) < 2) atInt = true; });
+      if(atInt) continue;
+      const dash = new THREE.Mesh(new THREE.PlaneGeometry(1, 0.08), lineMat);
+      dash.rotation.x = -Math.PI / 2; dash.position.set(x, 0.03, z); scene.add(dash);
+    }
   });
+  
   GRID_ROADS_X.forEach(x => {
     const road = new THREE.Mesh(new THREE.PlaneGeometry(ROAD_WIDTH, 60), roadMat);
     road.rotation.x = -Math.PI / 2; road.position.set(x, 0.02, 0);
@@ -975,32 +970,115 @@ function createRoadNetwork() {
     const sw1 = new THREE.Mesh(new THREE.PlaneGeometry(0.8, 60), sidewalkMat); sw1.rotation.x = -Math.PI / 2; sw1.position.set(x - ROAD_WIDTH/2 - 0.4, 0.04, 0); scene.add(sw1);
     const sw2 = new THREE.Mesh(new THREE.PlaneGeometry(0.8, 60), sidewalkMat); sw2.rotation.x = -Math.PI / 2; sw2.position.set(x + ROAD_WIDTH/2 + 0.4, 0.04, 0); scene.add(sw2);
   });
-  if(!isLowEnd) { GRID_ROADS_X.forEach(ix => { GRID_ROADS_Z.forEach(iz => { const cwOffset = ROAD_WIDTH/2 + 0.8; for(let s = -2; s <= 2; s++) { [[ix + s*0.3, iz - cwOffset, 0.15, 0.5], [ix + s*0.3, iz + cwOffset, 0.15, 0.5], [ix - cwOffset, iz + s*0.3, 0.5, 0.15], [ix + cwOffset, iz + s*0.3, 0.5, 0.15]].forEach(([px,pz,w,h]) => { const stripe = new THREE.Mesh(new THREE.PlaneGeometry(w, h), crosswalkMat); stripe.rotation.x = -Math.PI / 2; stripe.position.set(px, 0.035, pz); scene.add(stripe); }); } }); }); }
+  
+  // ZEBRA CROSSINGS - ALWAYS VISIBLE (simplified on mobile)
+  const stripeCount = isMobile ? 4 : 6;
+  const stripeWidth = isMobile ? 0.2 : 0.15;
+  const stripeGap = isMobile ? 0.25 : 0.2;
+  
+  GRID_ROADS_X.forEach(ix => {
+    GRID_ROADS_Z.forEach(iz => {
+      const cwOffset = ROAD_WIDTH/2 + 0.9;
+      // North/South crosswalks
+      for(let s = 0; s < stripeCount; s++) {
+        const offset = (s - (stripeCount-1)/2) * (stripeWidth + stripeGap);
+        const stripe1 = new THREE.Mesh(new THREE.PlaneGeometry(stripeWidth, 0.7), crosswalkMat);
+        stripe1.rotation.x = -Math.PI / 2;
+        stripe1.position.set(ix + offset, 0.036, iz - cwOffset);
+        scene.add(stripe1);
+        const stripe2 = new THREE.Mesh(new THREE.PlaneGeometry(stripeWidth, 0.7), crosswalkMat);
+        stripe2.rotation.x = -Math.PI / 2;
+        stripe2.position.set(ix + offset, 0.036, iz + cwOffset);
+        scene.add(stripe2);
+      }
+      // East/West crosswalks
+      for(let s = 0; s < stripeCount; s++) {
+        const offset = (s - (stripeCount-1)/2) * (stripeWidth + stripeGap);
+        const stripe3 = new THREE.Mesh(new THREE.PlaneGeometry(0.7, stripeWidth), crosswalkMat);
+        stripe3.rotation.x = -Math.PI / 2;
+        stripe3.position.set(ix - cwOffset, 0.036, iz + offset);
+        scene.add(stripe3);
+        const stripe4 = new THREE.Mesh(new THREE.PlaneGeometry(0.7, stripeWidth), crosswalkMat);
+        stripe4.rotation.x = -Math.PI / 2;
+        stripe4.position.set(ix + cwOffset, 0.036, iz + offset);
+        scene.add(stripe4);
+      }
+    });
+  });
 }
 
+// FIXED: Traffic lights always visible with 4 corners, brighter, thicker poles
 function createTrafficLights() {
-  GRID_ROADS_X.forEach(ix => { GRID_ROADS_Z.forEach(iz => {
-    const state = { phase: 'NS', timer: Math.random() * 6, cycleTime: 8 };
-    const allCorners = [{ x: ix - ROAD_WIDTH/2 - 0.5, z: iz - ROAD_WIDTH/2 - 0.5 },{ x: ix + ROAD_WIDTH/2 + 0.5, z: iz - ROAD_WIDTH/2 - 0.5 },{ x: ix + ROAD_WIDTH/2 + 0.5, z: iz + ROAD_WIDTH/2 + 0.5 },{ x: ix - ROAD_WIDTH/2 - 0.5, z: iz + ROAD_WIDTH/2 + 0.5 }];
-    const corners = QUALITY.trafficLightCorners === 2 ? [allCorners[0], allCorners[2]] : allCorners;
-    corners.forEach((c, ci) => {
-      const tlGroup = new THREE.Group();
-      const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, 1.8, 6), new THREE.MeshStandardMaterial({ color: 0x333355 })); pole.position.y = 0.9; tlGroup.add(pole);
-      const housing = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.5, 0.12), new THREE.MeshStandardMaterial({ color: 0x1a1a2e })); housing.position.y = 2.0; tlGroup.add(housing);
-      const offMat = new THREE.MeshBasicMaterial({ color: 0x222222 });
-      const red = new THREE.Mesh(new THREE.SphereGeometry(0.05, 6, 6), offMat.clone()); red.position.set(0, 2.15, 0.07); tlGroup.add(red);
-      const yellow = new THREE.Mesh(new THREE.SphereGeometry(0.05, 6, 6), offMat.clone()); yellow.position.set(0, 2.0, 0.07); tlGroup.add(yellow);
-      const green = new THREE.Mesh(new THREE.SphereGeometry(0.05, 6, 6), offMat.clone()); green.position.set(0, 1.85, 0.07); tlGroup.add(green);
-      tlGroup.position.set(c.x, 0, c.z); scene.add(tlGroup);
-      trafficLights.push({ mesh: tlGroup, red, yellow, green, intersection: { x: ix, z: iz }, corner: ci, state, controlsDirection: (ci < 2) ? 'NS' : 'EW' });
+  GRID_ROADS_X.forEach(ix => {
+    GRID_ROADS_Z.forEach(iz => {
+      const state = { phase: 'NS', timer: Math.random() * 6, cycleTime: 8 };
+      // Always use 4 corners for better visibility
+      const allCorners = [
+        { x: ix - ROAD_WIDTH/2 - 0.6, z: iz - ROAD_WIDTH/2 - 0.6 },
+        { x: ix + ROAD_WIDTH/2 + 0.6, z: iz - ROAD_WIDTH/2 - 0.6 },
+        { x: ix + ROAD_WIDTH/2 + 0.6, z: iz + ROAD_WIDTH/2 + 0.6 },
+        { x: ix - ROAD_WIDTH/2 - 0.6, z: iz + ROAD_WIDTH/2 + 0.6 }
+      ];
+      allCorners.forEach((c, ci) => {
+        const tlGroup = new THREE.Group();
+        // Thicker pole for visibility
+        const poleMat = new THREE.MeshStandardMaterial({ color: 0x222233, metalness: 0.6, roughness: 0.4 });
+        const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.08, 2.2, 8), poleMat);
+        pole.position.y = 1.1;
+        if(QUALITY.enableShadows) pole.castShadow = true;
+        tlGroup.add(pole);
+        // Housing with glow
+        const housingMat = new THREE.MeshStandardMaterial({ color: 0x111122, metalness: 0.7, roughness: 0.3, emissive: 0x111122, emissiveIntensity: 0.2 });
+        const housing = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.6, 0.14), housingMat);
+        housing.position.y = 2.3;
+        tlGroup.add(housing);
+        // Brighter lights
+        const redMat = new THREE.MeshBasicMaterial({ color: 0xff0000 });
+        const yellowMat = new THREE.MeshBasicMaterial({ color: 0xffff00 });
+        const greenMat = new THREE.MeshBasicMaterial({ color: 0x00ff44 });
+        const offMat = new THREE.MeshBasicMaterial({ color: 0x333333 });
+        
+        const red = new THREE.Mesh(new THREE.SphereGeometry(0.07, 8, 8), offMat.clone());
+        red.position.set(0, 2.45, 0.08);
+        tlGroup.add(red);
+        const yellow = new THREE.Mesh(new THREE.SphereGeometry(0.07, 8, 8), offMat.clone());
+        yellow.position.set(0, 2.3, 0.08);
+        tlGroup.add(yellow);
+        const green = new THREE.Mesh(new THREE.SphereGeometry(0.07, 8, 8), offMat.clone());
+        green.position.set(0, 2.15, 0.08);
+        tlGroup.add(green);
+        
+        // Small glow light for each signal
+        const glowRed = new THREE.PointLight(0xff0000, 0.3, 2);
+        glowRed.position.set(0, 2.45, 0.2);
+        tlGroup.add(glowRed);
+        const glowGreen = new THREE.PointLight(0x00ff44, 0.3, 2);
+        glowGreen.position.set(0, 2.15, 0.2);
+        tlGroup.add(glowGreen);
+        
+        tlGroup.position.set(c.x, 0, c.z);
+        scene.add(tlGroup);
+        trafficLights.push({ 
+          mesh: tlGroup, red, yellow, green, 
+          glowRed, glowGreen,
+          intersection: { x: ix, z: iz }, 
+          corner: ci, state, 
+          controlsDirection: (ci < 2) ? 'NS' : 'EW' 
+        });
+      });
     });
-  }); });
+  });
   document.getElementById('light-count').textContent = trafficLights.length;
 }
 
+// FIXED: Update traffic lights with glowing effect
 function updateTrafficLights(delta) {
   const intersections = {};
-  trafficLights.forEach(tl => { const key = `${tl.intersection.x},${tl.intersection.z}`; if(!intersections[key]) intersections[key] = []; intersections[key].push(tl); });
+  trafficLights.forEach(tl => { 
+    const key = `${tl.intersection.x},${tl.intersection.z}`; 
+    if(!intersections[key]) intersections[key] = []; 
+    intersections[key].push(tl); 
+  });
   Object.values(intersections).forEach(group => {
     const state = group[0].state;
     state.timer += delta;
@@ -1009,9 +1087,15 @@ function updateTrafficLights(delta) {
       const isGreen = tl.controlsDirection === state.phase;
       const timeLeft = state.cycleTime - state.timer;
       const isYellow = isGreen && timeLeft < 1.5;
-      tl.red.material.color.setHex(isGreen ? 0x222222 : 0xff2222);
-      tl.yellow.material.color.setHex(isYellow ? 0xffaa00 : 0x222222);
-      tl.green.material.color.setHex((isGreen && !isYellow) ? 0x22ff44 : 0x222222);
+      
+      // Update light colors with glow
+      tl.red.material.color.setHex(isGreen ? 0x440000 : 0xff2222);
+      tl.yellow.material.color.setHex(isYellow ? 0xffff00 : 0x444400);
+      tl.green.material.color.setHex((isGreen && !isYellow) ? 0x22ff44 : 0x004400);
+      
+      // Update glow intensity
+      if(tl.glowRed) tl.glowRed.intensity = isGreen ? 0 : 0.5;
+      if(tl.glowGreen) tl.glowGreen.intensity = (isGreen && !isYellow) ? 0.5 : 0;
     });
   });
 }
@@ -1532,22 +1616,18 @@ function updateAuthUI() {
   const userDisplay = document.getElementById('user-display');
   const mmAuthContent = document.getElementById('mm-auth-content');
   if (user) {
-    // Desktop: hide login, show user chip + logout button
     desktopLoginBtn.style.display = 'none';
     desktopLogoutBtn.style.display = 'flex';
     const initial = (user.name || user.email)[0].toUpperCase();
     userDisplay.style.display = 'flex';
     userDisplay.className = 'user-chip';
     userDisplay.innerHTML = `<div class="user-avatar">${initial}</div><span>${user.name || user.email}</span>`;
-    // Mobile menu: show user card + logout
     mmAuthContent.innerHTML = `<div class="mm-user-card"><div class="mm-user-avatar">${initial}</div><div class="mm-user-info"><div class="mm-user-email">${user.name || user.email}</div><div class="mm-user-plan">📧 ${user.email}</div></div></div><button class="mm-logout-btn" id="mm-logout-btn">🚪 Sign Out</button>`;
     document.getElementById('mm-logout-btn').addEventListener('click', async () => { await logoutUser(); showToast('Signed Out', 'You have been signed out successfully.'); });
   } else {
-    // Desktop: show login, hide user chip + logout
     desktopLoginBtn.style.display = 'flex';
     desktopLogoutBtn.style.display = 'none';
     userDisplay.style.display = 'none';
-    // Mobile menu: show login button
     mmAuthContent.innerHTML = `<button class="mm-login-btn" id="mm-login-btn">🔑 Sign In / Register</button>`;
     document.getElementById('mm-login-btn').addEventListener('click', () => { closeMobileMenu(); openAuthModal('signin'); });
   }
@@ -1555,6 +1635,7 @@ function updateAuthUI() {
 
 function setupAuthModal() {
   document.getElementById('login-btn-desktop').addEventListener('click', () => openAuthModal('signin'));
+  document.getElementById('desktop-logout-btn').addEventListener('click', async () => { await logoutUser(); showToast('Signed Out', 'You have been signed out successfully.'); });
   document.getElementById('auth-modal-close').addEventListener('click', closeAuthModal);
   document.getElementById('login-modal').addEventListener('click', e => { if(e.target.id === 'login-modal') closeAuthModal(); });
   document.querySelectorAll('.auth-tab').forEach(tab => tab.addEventListener('click', () => switchAuthTab(tab.dataset.tab)));
@@ -1578,7 +1659,6 @@ function setupAuthModal() {
     if (authMode === 'signup') {
       if (!name) return showAuthError('Please enter your name.');
       if (password !== confirm) return showAuthError('Passwords do not match.');
-      // Page-level signup (backend.js replaces this with Supabase signup)
       if (typeof window._pageSignup === 'function') { window._pageSignup(name, email, password); return; }
       const result = registerUser(name, email, password);
       if (!result.success) return showAuthError(result.error);
@@ -1646,12 +1726,6 @@ function loginUser(email, password) { email = email.toLowerCase().trim(); const 
 function logoutUser() { clearSession(); updateAuthUI(); }
 function resetPassword(email, newPassword) { email = email.toLowerCase().trim(); const users = getUsers(); const user = users.find(u => u.email === email); if (!user) return { success: false, error: 'No account found with this email.' }; user.passwordHash = hashPassword(newPassword); saveUsers(users); return { success: true }; }
 
-// Desktop logout button handler
-document.getElementById('desktop-logout-btn').addEventListener('click', async () => {
-  await logoutUser();
-  showToast('Signed Out', 'You have been signed out successfully.');
-});
-
 buildCategoryBar();
 buildBusinessList();
 setupSearch();
@@ -1672,200 +1746,3 @@ init();
 <script src="backend.js"></script>
 </body>
 </html>
-
-
-              <script>
-                              // CityScope backend (Supabase). Fill in these two values from your project's API settings.
-const SB_URL = 'https://awjpgsrglduwozjiazlu.supabase.co';
-const SB_KEY = 'sb_publishable_mawVq36W_ZQmJeiKD1f0ZQ_lV2yQekr'; // never the secret / service_role key
-
-const sb = window.supabase.createClient(SB_URL, SB_KEY);
-const HERE = location.origin + location.pathname;
-const clean = v => String(v ?? '').replace(/[<>"'`\\&]/g, c => ({'<':'‹','>':'›','"':'”',"'":'’','`':'’','\\':'/','&':'and'}[c]));
-let sbUser = null;
-
-// Two categories your form offers but the page's list was missing
-categories.push({id:'pets',name:'Pet Services',icon:'🐾',color:'#84cc16'},{id:'home',name:'Home Services',icon:'🏡',color:'#fb7185'});
-categoryIcons.pets = ['🐾','🐶','🐱','🦴']; categoryIcons.home = ['🏡','🧹','🔨','🔌'];
-buildCategoryBar();
-
-// Hide the old browser-only forgot-password screen; the code-based one below replaces it
-document.head.insertAdjacentHTML('beforeend','<style>#forgot-link{display:none!important}</style>');
-const safeUrl = u => /^https?:\/\/[^\s<>"']+$/i.test(u || '') ? u : '';
-
-// Remove the old browser-only accounts and listings
-saved.forEach(d => dropListing(d.id)); saved.length = 0;
-['cityscope-listings','cityscope-users','cityscope-session'].forEach(k => localStorage.removeItem(k));
-
-// ===== Replace page-level auth with Supabase auth =====
-getCurrentUser = () => sbUser;
-logoutUser = async () => {
-  await sb.auth.signOut();
-  // After signOut, onAuthStateChange will fire and updateAuthUI() will hide the logout button
-};
-
-// Hook the page-level signup/login so the auth form uses Supabase
-window._pageSignup = async (name, email, password) => {
-  const { error } = await sb.auth.signUp({ email, password, options: { data: { name }, emailRedirectTo: HERE } });
-  if (error) return showAuthError(error.message);
-  closeAuthModal(); codeBox(email, 'email');
-};
-window._pageLogin = async (email, password) => {
-  const { error } = await sb.auth.signInWithPassword({ email, password });
-  if (error?.code === 'email_not_confirmed') { await sb.auth.resend({ type: 'signup', email }); closeAuthModal(); return codeBox(email, 'email'); }
-  if (error) return showAuthError(error.message);
-  closeAuthModal(); showToast('Welcome Back!', 'You are signed in.');
-};
-
-function dropListing(id) {
-  const i = businesses.findIndex(b => b.id === id); if (i > -1) businesses.splice(i, 1);
-  const j = buildings.findIndex(g => g.userData.bizId === id);
-  if (j > -1) { scene.remove(buildings[j]); buildings.splice(j, 1); }
-}
-
-async function loadListings() {
-  const { data, error } = await sb.from('listings').select('*').order('id');
-  if (error) return showToast('Could not load listings', error.message, 'warning');
-  businesses.filter(b => b.dbId).forEach(b => dropListing(b.id));
-  data.forEach(row => {
-    const slot = findFreeBlockSlot(); if (!slot) return;
-    const d = row.data, hours = {};
-    DAYS.forEach(k => hours[k] = clean(d.hours?.[k] || 'Closed'));
-    const biz = { id: 1000000 + row.id, dbId: row.id, owner: row.owner,
-      ownerName: clean(row.owner_name) + (row.approved ? '' : ' (awaiting approval)'),
-      name: clean(d.name), category: d.category, desc: clean(d.desc), phone: clean(d.phone),
-      address: clean(d.address), website: safeUrl(d.website), icon: clean(d.icon), hours, rating: 0, reviews: 0, open: false,
-      height: Math.min(6, Math.max(2.5, +d.height || 3)),
-      color: categories.find(c => c.id === d.category).color, ...slot };
-    biz.pos = getBlockPosition(slot.blockIdx, slot.slotIdx);
-    liveStatus(biz); businesses.push(biz); createBuildingMesh(biz);
-  });
-  applyFilters();
-}
-
-// Save new listings to the database (reuses the page's own form checks)
-const localSubmit = submitBusiness;
-submitBusiness = async () => {
-  const before = saved.length;
-  localSubmit();
-  if (saved.length === before) return; // validation failed
-  const d = saved.pop();
-  localStorage.removeItem('cityscope-listings');
-  const { name, category, desc, phone, address, website, hours, icon, height } = d;
-  const { error } = await sb.from('listings').insert({ owner_name: sbUser.name,
-    data: { name, category, desc, phone, address, website, hours, icon, height } });
-  dropListing(d.id);
-  await loadListings();
-  if (error) showToast('Not saved', error.message, 'warning');
-  else showToast('Submitted!', 'Your listing will be public after approval.');
-};
-
-// Delete your own listing
-const baseDetail = showDetailPanel;
-showDetailPanel = biz => {
-  baseDetail(biz);
-  if (!biz.dbId || biz.owner !== sbUser?.id) return;
-  const btn = document.createElement('button');
-  btn.className = 'mm-logout-btn'; btn.style.marginTop = '10px'; btn.textContent = 'Delete my listing';
-  btn.onclick = async () => {
-    if (!confirm('Delete this listing?')) return;
-    const { error } = await sb.from('listings').delete().eq('id', biz.dbId);
-    if (error) return showToast('Not deleted', error.message, 'warning');
-    document.getElementById('panel-close').click();
-    dropListing(biz.id); applyFilters();
-  };
-  document.querySelector('.business-card-detail').appendChild(btn);
-};
-
-// Take over the page's buttons before its old handlers run
-window.addEventListener('click', e => {
-  if (e.target.closest('#modal-submit')) { e.stopPropagation(); submitBusiness(); }
-}, true);
-
-window.addEventListener('submit', async e => {
-  if (e.target.id !== 'auth-form') return;
-  e.preventDefault(); e.stopPropagation();
-  const v = id => document.getElementById(id).value;
-  const email = v('auth-email').trim(), password = v('auth-password'), name = v('auth-name').trim();
-  if (!email || password.length < 6) return showAuthError('Enter your email and a password of 6+ characters.');
-  if (authMode === 'signup') {
-    if (!name) return showAuthError('Please enter your name.');
-    if (password !== v('auth-confirm')) return showAuthError('Passwords do not match.');
-    if (!validatePassword(password).valid) return showAuthError('Password needs 8+ characters with uppercase, lowercase, a number and a symbol.');
-    const { error } = await sb.auth.signUp({ email, password, options: { data: { name }, emailRedirectTo: HERE } });
-    if (error) return showAuthError(error.message);
-    closeAuthModal(); codeBox(email, 'email');
-  } else {
-    const { error } = await sb.auth.signInWithPassword({ email, password });
-    if (error?.code === 'email_not_confirmed') { await sb.auth.resend({ type: 'signup', email }); closeAuthModal(); return codeBox(email, 'email'); }
-    if (error) return showAuthError(error.message);
-    closeAuthModal(); showToast('Welcome Back!', 'You are signed in.');
-  }
-}, true);
-
-// Email OTP box: verify signup, sign in without password, or reset password
-function codeBox(email, type) {
-  const box = document.createElement('div');
-  box.style.cssText = 'position:fixed;inset:0;z-index:998;background:rgba(0,0,0,.85);display:flex;align-items:center;justify-content:center;padding:20px';
-  box.innerHTML = '<div style="width:100%;max-width:340px;text-align:center"><h3>Enter the code from your email</h3><input class="form-input" style="width:100%;margin:12px 0;text-align:center;letter-spacing:6px" inputmode="numeric" autocomplete="one-time-code" maxlength="10"><button class="auth-submit">Verify</button><button class="modal-btn-secondary modal-btn" style="margin:12px auto">Cancel</button></div>';
-  const [ok, cancel] = box.querySelectorAll('button');
-  cancel.onclick = () => box.remove();
-  ok.onclick = async () => {
-    const { error } = await sb.auth.verifyOtp({ email, token: box.querySelector('input').value.trim(), type });
-    if (error) return showToast('Code not accepted', error.message, 'warning');
-    box.remove();
-    if (type === 'recovery') newPasswordBox(); else showToast('Verified', 'You are signed in.');
-  };
-  document.body.appendChild(box);
-}
-
-const link = (text, type, send) => {
-  const b = document.createElement('button');
-  b.type = 'button'; b.textContent = text;
-  b.style.cssText = 'background:none;border:0;color:#a78bfa;cursor:pointer;padding:10px 0;width:100%';
-  b.onclick = async () => {
-    const email = document.getElementById('auth-email').value.trim();
-    if (!email) return showAuthError('Type your email address first.');
-    const { error } = await send(email);
-    if (error) return showAuthError(error.message);
-    closeAuthModal(); codeBox(email, type);
-  };
-  document.getElementById('auth-form').appendChild(b);
-};
-link('Sign in with email OTP', 'email', email => sb.auth.signInWithOtp({ email, options: { shouldCreateUser: false } }));
-link('Forgot password?', 'recovery', email => sb.auth.resetPasswordForEmail(email));
-link('Resend verification code', 'email', email => sb.auth.resend({ type: 'signup', email }));
-document.querySelector('.auth-divider').nextElementSibling.textContent = 'Your account and listings are stored securely with Supabase.';
-
-// Screen shown after clicking the reset-password email
-function newPasswordBox() {
-  if (document.getElementById('new-pw')) return;
-  const box = document.createElement('div');
-  box.id = 'new-pw';
-  box.style.cssText = 'position:fixed;inset:0;z-index:999;background:rgba(0,0,0,.85);display:flex;align-items:center;justify-content:center;padding:20px';
-  box.innerHTML = '<div style="width:100%;max-width:340px"><h3>Set a new password</h3><input type="password" class="form-input" style="width:100%;margin:12px 0" placeholder="8+ characters, upper, lower, number, symbol" autocomplete="new-password"><button class="auth-submit">Save password</button></div>';
-  box.querySelector('button').onclick = async () => {
-    const pw = box.querySelector('input').value;
-    if (!validatePassword(pw).valid) return showToast('Weak password', 'Use 8+ characters with uppercase, lowercase, a number and a symbol.', 'warning');
-    const { error } = await sb.auth.updateUser({ password: pw });
-    if (error) return showToast('Not changed', error.message, 'warning');
-    box.remove(); showToast('Password changed', 'Use it next time you sign in.');
-  };
-  document.body.appendChild(box);
-}
-
-sb.auth.onAuthStateChange((event, session) => {
-  const u = session?.user;
-  sbUser = u ? { id: u.id, email: clean(u.email), name: clean(u.user_metadata?.name || u.email.split('@')[0]).slice(0, 80) } : null;
-  setTimeout(() => {
-    updateAuthUI();
-    if (event === 'PASSWORD_RECOVERY') newPasswordBox();
-    if (['INITIAL_SESSION','SIGNED_IN','SIGNED_OUT'].includes(event)) loadListings();
-  });
-});
-
-
-              </script>
-                        </body>
-                        </html>
-                    
