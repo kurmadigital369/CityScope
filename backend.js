@@ -2,6 +2,7 @@
 const SB_URL = 'https://awjpgsrglduwozjiazlu.supabase.co/rest/v1/';
 const SB_KEY = 'sb_publishable_mawVq36W_ZQmJeiKD1f0ZQ_lV2yQekr'; // never the secret / service_role key
 
+
 const sb = window.supabase.createClient(SB_URL, SB_KEY);
 const HERE = location.origin + location.pathname;
 const clean = v => String(v ?? '').replace(/[<>"'`\\&]/g, c => ({'<':'‹','>':'›','"':'”',"'":'’','`':'’','\\':'/','&':'and'}[c]));
@@ -96,6 +97,7 @@ window.addEventListener('submit', async e => {
   if (authMode === 'signup') {
     if (!name) return showAuthError('Please enter your name.');
     if (password !== v('auth-confirm')) return showAuthError('Passwords do not match.');
+    if (!validatePassword(password).valid) return showAuthError('Password needs 8+ characters with uppercase, lowercase, a number and a symbol.');
     const { error } = await sb.auth.signUp({ email, password, options: { data: { name }, emailRedirectTo: HERE } });
     if (error) return showAuthError(error.message);
     closeAuthModal(); codeBox(email, 'email');
@@ -147,9 +149,11 @@ function newPasswordBox() {
   const box = document.createElement('div');
   box.id = 'new-pw';
   box.style.cssText = 'position:fixed;inset:0;z-index:999;background:rgba(0,0,0,.85);display:flex;align-items:center;justify-content:center;padding:20px';
-  box.innerHTML = '<div style="width:100%;max-width:340px"><h3>Set a new password</h3><input type="password" class="form-input" style="width:100%;margin:12px 0" placeholder="At least 6 characters" autocomplete="new-password"><button class="auth-submit">Save password</button></div>';
+  box.innerHTML = '<div style="width:100%;max-width:340px"><h3>Set a new password</h3><input type="password" class="form-input" style="width:100%;margin:12px 0" placeholder="8+ characters, upper, lower, number, symbol" autocomplete="new-password"><button class="auth-submit">Save password</button></div>';
   box.querySelector('button').onclick = async () => {
-    const { error } = await sb.auth.updateUser({ password: box.querySelector('input').value });
+    const pw = box.querySelector('input').value;
+    if (!validatePassword(pw).valid) return showToast('Weak password', 'Use 8+ characters with uppercase, lowercase, a number and a symbol.', 'warning');
+    const { error } = await sb.auth.updateUser({ password: pw });
     if (error) return showToast('Not changed', error.message, 'warning');
     box.remove(); showToast('Password changed', 'Use it next time you sign in.');
   };
