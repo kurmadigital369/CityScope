@@ -2,7 +2,7 @@
 <html lang="en-IN">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="mobile-web-app-capable" content="yes">
@@ -21,8 +21,6 @@
 <meta name="geo.position" content="16.5062;80.6480">
 <meta name="ICBM" content="16.5062, 80.6480">
 <link rel="canonical" href="https://kurmadigital369.github.io/CityScope3d/">
-
-
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="CityScope 3D">
 <meta property="og:title" content="CityScope 3D – Local Business Directory in Vijayawada">
@@ -33,63 +31,29 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="CityScope 3D interactive business directory">
 <meta property="og:locale" content="en_IN">
-
-
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@cityscope3d">
 <meta name="twitter:creator" content="@cityscope3d">
 <meta name="twitter:title" content="CityScope 3D – Local Business Directory in Vijayawada">
 <meta name="twitter:description" content="Explore local businesses on an interactive 3D city map.">
 <meta name="twitter:image" content="https://kurmadigital369.github.io/CityScope3d/og-image.jpg">
-
-
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🏙%3C/text%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🏙%3C/text%3E%3C/svg%3E">
-
-
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@graph": [
-    {
-      "@type": "Organization",
-      "@id": "https://kurmadigital369.github.io/CityScope3d/#organization",
-      "name": "CityScope 3D",
-      "url": "https://kurmadigital369.github.io/CityScope3d/",
-      "logo": "https://kurmadigital369.github.io/CityScope3d/logo.png",
-      "areaServed": { "@type": "City", "name": "Vijayawada" },
-      "sameAs": []
-    },
-    {
-      "@type": "WebSite",
-      "@id": "https://kurmadigital369.github.io/CityScope3d/#website",
-      "name": "CityScope 3D",
-      "url": "https://kurmadigital369.github.io/CityScope3d/",
-      "inLanguage": "en-IN",
-      "publisher": { "@id": "https://kurmadigital369.github.io/CityScope3d/#organization" },
-      "potentialAction": {
-        "@type": "SearchAction",
-        "target": "https://kurmadigital369.github.io/CityScope3d/?q={search_term_string}",
-        "query-input": "required name=search_term_string"
-      }
-    },
-    {
-      "@type": "CollectionPage",
-      "@id": "https://kurmadigital369.github.io/CityScope3d/#webpage",
-      "url": "https://kurmadigital369.github.io/CityScope3d/",
-      "name": "Local Business Directory in Vijayawada",
-      "description": "Find local businesses in Vijayawada with hours, phone numbers and maps on an interactive 3D city directory.",
-      "isPartOf": { "@id": "https://kurmadigital369.github.io/CityScope3d/#website" },
-      "about": { "@type": "Thing", "name": "Local Businesses in Vijayawada" }
-    }
+    { "@type": "Organization", "@id": "https://kurmadigital369.github.io/CityScope3d/#organization", "name": "CityScope 3D", "url": "https://kurmadigital369.github.io/CityScope3d/", "logo": "https://kurmadigital369.github.io/CityScope3d/logo.png", "areaServed": { "@type": "City", "name": "Vijayawada" } },
+    { "@type": "WebSite", "@id": "https://kurmadigital369.github.io/CityScope3d/#website", "name": "CityScope 3D", "url": "https://kurmadigital369.github.io/CityScope3d/", "inLanguage": "en-IN", "publisher": { "@id": "https://kurmadigital369.github.io/CityScope3d/#organization" } },
+    { "@type": "CollectionPage", "@id": "https://kurmadigital369.github.io/CityScope3d/#webpage", "url": "https://kurmadigital369.github.io/CityScope3d/", "name": "Local Business Directory in Vijayawada", "description": "Find local businesses in Vijayawada with hours, phone numbers and maps on an interactive 3D city directory.", "isPartOf": { "@id": "https://kurmadigital369.github.io/CityScope3d/#website" } }
   ]
 }
 </script>
-
 <link href="https://cdn.jsdelivr.net/npm/fontsource-inter@4.5.0/index.css" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
-
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/libs/meshopt_decoder.js"></script>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{overscroll-behavior:none;height:100%;width:100%}
@@ -396,6 +360,141 @@ body{font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;overflow:hi
 #list-close{display:none}
 @media(max-width:768px){#list-close{display:block}}
 body:has(#side-panel.open) #minimap{display:none}
+
+/* ───────────────── CityScope 3D · responsive redesign ───────────────── */
+:root{--ink:#080d18;--panel:rgba(10,18,32,.88);--panel-solid:#0b1424;--line:rgba(148,180,220,.15);--muted:#91a2b9;--cyan:#57d7f4;--blue:#718cff;--mint:#6ee7c8;--radius:18px}
+*{box-sizing:border-box}
+html,body{min-height:100%;background:var(--ink);color:#edf5ff}
+body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:-.01em}
+#canvas-container{background:radial-gradient(ellipse at 50% 45%,#14243b 0%,#080d18 72%);touch-action:pan-y}
+#canvas-container canvas{display:block;outline:none;touch-action:none}
+#loading-screen{background:radial-gradient(ellipse at 50% 42%,#172943,#080d18 70%);gap:4px}
+.loader-ring{width:54px;height:54px;border:2px solid rgba(87,215,244,.15);border-top-color:var(--cyan);border-right-color:var(--blue);box-shadow:0 0 34px rgba(87,215,244,.14)}
+.loader-text{color:#9edff0;font-size:11px;font-weight:700;letter-spacing:.22em}
+#top-nav{min-height:72px;padding:12px 22px;gap:18px;background:rgba(7,13,24,.82);border-bottom:1px solid var(--line);box-shadow:0 12px 40px rgba(0,0,0,.18)}
+.logo{gap:11px}
+.logo-icon{width:42px;height:42px;border-radius:14px;background:linear-gradient(145deg,#67d9f1,#596bfa);box-shadow:0 8px 24px rgba(75,139,245,.28);font-size:20px}
+.logo-text{font-size:18px;letter-spacing:-.045em;background:linear-gradient(100deg,#e8f7ff,#72dff4 55%,#9ba9ff);-webkit-background-clip:text}
+.search-box{max-width:560px}
+.search-box input,.mm-search input{height:44px;padding:0 16px 0 44px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.055);box-shadow:inset 0 1px rgba(255,255,255,.04);transition:border .2s,background .2s}
+.search-box input:focus,.mm-search input:focus{border-color:rgba(87,215,244,.55);background:rgba(87,215,244,.07)}
+.search-icon{color:#8ea4c0}
+.nav-stats{gap:22px}
+.stat-num{color:var(--cyan);font-size:17px}
+.stat-label{color:#8798b0;font-size:9px;letter-spacing:.13em}
+.list-biz-btn,.login-btn,.desktop-logout-btn{min-height:42px;padding:0 16px;border-radius:13px;font-size:12px;letter-spacing:.01em;transition:transform .2s,filter .2s}
+.list-biz-btn{background:linear-gradient(135deg,#19b993,#087d72);box-shadow:0 8px 22px rgba(16,185,129,.18)}
+.login-btn{background:rgba(111,145,255,.1);border-color:rgba(111,145,255,.24);color:#c7d5ff}
+#category-bar{top:72px;padding:11px 22px;gap:9px;background:rgba(7,13,24,.72);border-bottom-color:rgba(148,180,220,.1)}
+.cat-btn{min-height:37px;padding:0 15px;border-radius:999px;background:rgba(255,255,255,.045);border-color:var(--line);color:#b4c2d6;font-weight:600}
+.cat-btn.active{background:linear-gradient(120deg,#397a9b,#5365bd);box-shadow:0 5px 18px rgba(76,136,211,.22)}
+#traffic-counter{top:135px;right:22px;padding:10px 14px;border-radius:14px;background:rgba(7,14,26,.78);border-color:var(--line);font-size:10px}
+#list-panel{top:135px;left:20px;bottom:20px;width:330px;border:1px solid var(--line);border-radius:20px;background:rgba(7,14,26,.84);box-shadow:0 22px 70px rgba(0,0,0,.28);overflow:hidden;display:flex;flex-direction:column}
+.list-header{padding:17px 17px 13px;background:rgba(9,18,32,.94);border-bottom:1px solid var(--line)}
+.list-title{font-size:14px;letter-spacing:-.02em}
+.list-subtitle{color:#8194ad;margin-top:3px}
+.sort-btn{border-radius:9px;padding:7px 11px;color:#9fb0c6;border-color:var(--line)}
+.sort-btn.active{background:rgba(87,215,244,.11);color:var(--cyan);border-color:rgba(87,215,244,.3)}
+.list-add-btn{border-radius:9px}
+#biz-list{overflow-y:auto;overscroll-behavior:contain}
+.biz-card{min-height:78px;padding:12px 15px;border-bottom:1px solid rgba(148,180,220,.075);transition:background .18s,border .18s}
+.biz-card:hover,.biz-card.highlighted{background:linear-gradient(90deg,rgba(87,215,244,.10),rgba(87,215,244,.025));border-left:3px solid var(--cyan)}
+.biz-thumb{width:48px;height:48px;border:1px solid rgba(255,255,255,.08);border-radius:15px}
+.biz-name{font-size:13px;color:#edf6ff}
+.biz-cat{color:#8295ad}
+.biz-meta{gap:9px;color:#93a6bd}
+.biz-rating{color:#f6c86d}
+#side-panel{top:135px;right:20px;bottom:20px;width:360px;border:1px solid var(--line);border-radius:20px;background:rgba(7,14,26,.94);box-shadow:0 22px 70px rgba(0,0,0,.34);overflow-y:auto}
+.panel-header{padding:16px 18px;background:rgba(9,18,32,.96);border-bottom:1px solid var(--line)}
+.panel-title{font-size:14px}
+.panel-close,.mm-close{border-radius:11px;background:rgba(255,255,255,.06);border-color:var(--line)}
+.business-card-detail{padding:18px}
+.bcd-image{border:1px solid var(--line);border-radius:17px;background-color:rgba(255,255,255,.04)}
+.bcd-name{font-size:21px;letter-spacing:-.035em}
+.bcd-category,.bcd-info-row{color:#9aaec5}
+.bcd-desc{background:rgba(255,255,255,.035);border-color:var(--line);color:#b4c3d6;border-radius:14px}
+.bcd-btn{border-radius:12px}
+.bcd-btn-primary{background:linear-gradient(120deg,#347f9f,#5366c4)}
+.bcd-btn-secondary{border-color:var(--line)}
+#bottom-controls{bottom:22px;padding:7px;border:1px solid var(--line);border-radius:17px;background:rgba(7,14,26,.82);box-shadow:0 12px 35px rgba(0,0,0,.25)}
+.ctrl-btn{width:43px;height:43px;border-radius:12px;background:rgba(255,255,255,.055);border-color:var(--line);font-size:16px}
+.ctrl-btn.active{background:linear-gradient(135deg,#347f9f,#5968c9)}
+#minimap{right:22px;bottom:88px;width:145px;height:145px;border:1px solid var(--line);border-radius:17px;box-shadow:0 14px 35px rgba(0,0,0,.24)}
+#tooltip-3d{border:1px solid rgba(87,215,244,.3);border-radius:13px;background:rgba(7,14,26,.94);box-shadow:0 12px 30px rgba(0,0,0,.3)}
+.modal-overlay{align-items:center;padding:18px}
+.modal{border-radius:22px;border:1px solid rgba(123,166,231,.22);background:linear-gradient(160deg,#13243a,#0a1322);box-shadow:0 28px 90px rgba(0,0,0,.5)}
+.modal-header{background:rgba(15,29,48,.96);border-color:var(--line);border-radius:22px 22px 0 0}
+.modal-title{background:linear-gradient(100deg,#7de4f4,#9aaaff);-webkit-background-clip:text}
+.form-input,.form-select,.form-textarea,.hours-input{background:rgba(255,255,255,.055);border-color:var(--line);border-radius:11px}
+.form-input:focus,.form-select:focus,.form-textarea:focus{border-color:rgba(87,215,244,.55)}
+.modal-footer{background:#0b1728;border-color:var(--line)}
+.modal-btn-primary,.auth-submit{background:linear-gradient(120deg,#148f85,#426ac0)}
+.mobile-menu{background:rgba(7,14,26,.98);border-left-color:var(--line)}
+.mm-header{background:rgba(7,14,26,.97);border-color:var(--line)}
+.mm-title{background:linear-gradient(100deg,#7de4f4,#9aaaff);-webkit-background-clip:text}
+.mm-section{border-color:rgba(148,180,220,.09)}
+.mm-section-title{color:#7e94b0}
+.mm-cat-btn,.mm-view-btn{border-color:var(--line);background:rgba(255,255,255,.045);border-radius:12px}
+.mm-cat-btn.active{background:linear-gradient(120deg,#397a9b,#5365bd)}
+.mm-stat{border-color:var(--line);background:rgba(87,215,244,.055)}
+.mm-stat-num{color:var(--cyan)}
+.mobile-fab{background:linear-gradient(135deg,#19b993,#087d72);box-shadow:0 9px 28px rgba(16,185,129,.25)}
+.toast{background:rgba(7,14,26,.96);border-color:var(--line);border-radius:15px}
+button{font-family:inherit}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+@media(max-width:1100px){
+ #top-nav{padding-inline:16px;gap:12px}
+ .nav-stats{gap:12px}
+ #list-panel{left:12px;width:300px}
+ #side-panel{right:12px;width:330px}
+}
+@media(max-width:768px){
+ #top-nav{height:62px;min-height:62px;padding:calc(8px + env(safe-area-inset-top)) 12px 8px;gap:12px}
+ .hamburger{display:flex!important;width:40px;height:40px;min-width:40px;border-radius:13px}
+ .logo{flex:1}
+ .logo-icon{width:37px;height:37px}
+ .logo-text{font-size:16px}
+ .search-box,.nav-stats,.list-biz-btn,.login-btn,.user-chip,.desktop-logout-btn{display:none!important}
+ #category-bar{display:flex!important;top:62px;padding:8px 12px;gap:7px}
+ .cat-btn{min-height:34px;padding:0 12px;font-size:11px}
+ #traffic-counter{display:none!important}
+ #list-panel{top:auto;left:8px;right:8px;bottom:8px;width:auto;height:min(68vh,620px);max-height:none;border-radius:20px;transform:translateY(calc(100% + 20px));border:1px solid var(--line);z-index:120}
+ #list-panel.mobile-open{transform:translateY(0)}
+ #side-panel{top:auto;left:8px;right:8px;bottom:8px;width:auto;height:min(78vh,700px);max-height:none;border-radius:20px;transform:translateY(calc(100% + 20px));border:1px solid var(--line);z-index:130}
+ #side-panel.open{transform:translateY(0)}
+ #bottom-controls{display:flex!important;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));gap:5px;padding:5px;border-radius:15px}
+ .ctrl-btn{width:39px;height:39px;font-size:14px}
+ #minimap{display:none}
+ .mobile-fab{display:flex;right:12px;bottom:calc(76px + env(safe-area-inset-bottom));width:48px;height:48px;font-size:24px}
+ .modal-overlay{align-items:flex-end;padding:0}
+ .modal{max-height:94dvh;border-radius:20px 20px 0 0}
+ .modal-header{border-radius:20px 20px 0 0;padding-top:calc(16px + env(safe-area-inset-top))}
+ .modal-body{padding:16px}
+ .modal-footer{padding-bottom:calc(14px + env(safe-area-inset-bottom))}
+ .bcd-image{height:145px}
+}
+@media(max-width:420px){
+ #top-nav{gap:9px}
+ .logo-text{font-size:14px}
+ .logo-icon{width:34px;height:34px}
+ #category-bar{padding-inline:9px}
+ .cat-btn{padding:0 10px;font-size:10px}
+ #bottom-controls{gap:3px}
+ .ctrl-btn{width:35px;height:35px}
+ .mobile-fab{width:44px;height:44px;right:10px}
+ .hours-grid{grid-template-columns:1fr 1fr;gap:6px}
+ .hours-day{grid-column:1/-1}
+ .modal-title{font-size:17px}
+}
+@media(hover:hover) and (pointer:fine){
+ .biz-card:hover{background:rgba(87,215,244,.075)}
+ .ctrl-btn:hover,.cat-btn:hover{border-color:rgba(87,215,244,.35);color:#fff}
+ .list-biz-btn:hover,.login-btn:hover{filter:brightness(1.12);transform:translateY(-1px)}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}
+}
+
 </style>
 </head>
 <body>
@@ -404,58 +503,58 @@ body:has(#side-panel.open) #minimap{display:none}
 <div id="canvas-container"></div>
 
 <nav id="top-nav">
-  <button class="hamburger" id="hamburger-btn" aria-label="Open menu" aria-expanded="false">
-    <span></span><span></span><span></span>
-  </button>
-  <div class="logo"><div class="logo-icon">🏙</div><div class="logo-text">CityScope 3D</div></div>
-  <div class="search-box"><span class="search-icon">🔍</span><input type="text" id="search-input" placeholder="Search businesses..." /></div>
-  <div class="nav-stats">
-    <div class="stat-item"><div class="stat-num" id="total-biz">24</div><div class="stat-label">Businesses</div></div>
-    <div class="stat-item"><div class="stat-num" id="total-cat">15</div><div class="stat-label">Categories</div></div>
-    <div class="stat-item"><div class="stat-num" id="open-now">18</div><div class="stat-label">Open</div></div>
-  </div>
-  <div id="user-display" style="display:none"></div>
-  <button class="desktop-logout-btn" id="desktop-logout-btn" style="display:none">🚪 Sign Out</button>
-  <button class="login-btn" id="login-btn-desktop">🔑 Sign In</button>
-  <button class="list-biz-btn" id="list-biz-btn-desktop"><span style="font-size:16px;font-weight:700">+</span> List Business</button>
+<button class="hamburger" id="hamburger-btn" aria-label="Open menu" aria-expanded="false">
+<span></span><span></span><span></span>
+</button>
+<div class="logo"><div class="logo-icon">🏙</div><div class="logo-text">CityScope 3D</div></div>
+<div class="search-box"><span class="search-icon">🔍</span><input type="text" id="search-input" placeholder="Search businesses..." /></div>
+<div class="nav-stats">
+<div class="stat-item"><div class="stat-num" id="total-biz">24</div><div class="stat-label">Businesses</div></div>
+<div class="stat-item"><div class="stat-num" id="total-cat">15</div><div class="stat-label">Categories</div></div>
+<div class="stat-item"><div class="stat-num" id="open-now">18</div><div class="stat-label">Open</div></div>
+</div>
+<div id="user-display" style="display:none"></div>
+<button class="desktop-logout-btn" id="desktop-logout-btn" style="display:none">🚪 Sign Out</button>
+<button class="login-btn" id="login-btn-desktop">🔑 Sign In</button>
+<button class="list-biz-btn" id="list-biz-btn-desktop"><span style="font-size:16px;font-weight:700">+</span> List Business</button>
 </nav>
 
 <div id="category-bar"></div>
 
 <div id="traffic-counter">
-  <div class="tc-item"><div class="tc-dot cars"></div><span class="tc-num" id="car-count">0</span><span class="tc-label">Cars</span></div>
-  <div class="tc-item"><div class="tc-dot humans"></div><span class="tc-num" id="human-count">0</span><span class="tc-label">People</span></div>
-  <div class="tc-item"><div class="tc-dot lights"></div><span class="tc-num" id="light-count">0</span><span class="tc-label">Signals</span></div>
+<div class="tc-item"><div class="tc-dot cars"></div><span class="tc-num" id="car-count">0</span><span class="tc-label">Cars</span></div>
+<div class="tc-item"><div class="tc-dot humans"></div><span class="tc-num" id="human-count">0</span><span class="tc-label">People</span></div>
+<div class="tc-item"><div class="tc-dot lights"></div><span class="tc-num" id="light-count">0</span><span class="tc-label">Signals</span></div>
 </div>
 
 <div id="list-panel">
-  <div class="list-header">
-    <div class="list-header-row">
-      <div><div class="list-title">📋 Business Directory</div><div class="list-subtitle" id="list-count">Showing 24 businesses</div></div>
-      <button class="list-add-btn" id="list-add-btn"><span>+</span> Add</button>
-    </div>
-    <div class="list-sort">
-      <button class="sort-btn active" data-sort="name">A-Z</button>
-      <button class="sort-btn" data-sort="rating">⭐ Rating</button>
-      <button class="sort-btn" data-sort="reviews">💬 Reviews</button>
-    </div>
-  </div>
-  <div id="biz-list"></div>
+<div class="list-header">
+<div class="list-header-row">
+<div><div class="list-title">📋 Business Directory</div><div class="list-subtitle" id="list-count">Showing 24 businesses</div></div>
+<button class="list-add-btn" id="list-add-btn"><span>+</span> Add</button>
+</div>
+<div class="list-sort">
+<button class="sort-btn active" data-sort="name">A-Z</button>
+<button class="sort-btn" data-sort="rating">⭐ Rating</button>
+<button class="sort-btn" data-sort="reviews">💬 Reviews</button>
+</div>
+</div>
+<div id="biz-list"></div>
 </div>
 
 <div id="side-panel">
-  <div class="panel-header"><div class="panel-title">Business Details</div><button class="panel-close" id="panel-close">✕</button></div>
-  <div id="panel-content"></div>
+<div class="panel-header"><div class="panel-title">Business Details</div><button class="panel-close" id="panel-close">✕</button></div>
+<div id="panel-content"></div>
 </div>
 
 <div id="tooltip-3d"><div class="tt-name"></div><div class="tt-cat"></div><div class="tt-rating"></div></div>
 
 <div id="bottom-controls">
-  <button class="ctrl-btn" id="btn-reset" title="Reset View">🏠</button>
-  <button class="ctrl-btn" id="btn-top" title="Top View">⬆</button>
-  <button class="ctrl-btn" id="btn-rotate" title="Auto Rotate">🔄</button>
-  <button class="ctrl-btn" id="btn-night" title="Toggle Day/Night">🌙</button>
-  <button class="ctrl-btn" id="btn-labels" title="Toggle Labels">🏷</button>
+<button class="ctrl-btn" id="btn-reset" title="Reset View">🏠</button>
+<button class="ctrl-btn" id="btn-top" title="Top View">⬆</button>
+<button class="ctrl-btn" id="btn-rotate" title="Auto Rotate">🔄</button>
+<button class="ctrl-btn" id="btn-night" title="Toggle Day/Night">🌙</button>
+<button class="ctrl-btn" id="btn-labels" title="Toggle Labels">🏷</button>
 </div>
 
 <div id="minimap"><canvas id="minimap-canvas" width="150" height="150"></canvas></div>
@@ -464,182 +563,181 @@ body:has(#side-panel.open) #minimap{display:none}
 
 <div class="mobile-menu-overlay" id="mobile-overlay"></div>
 <div class="mobile-menu" id="mobile-menu">
-  <div class="mm-header"><div class="mm-title">🏙 CityScope 3D</div><button class="mm-close" id="mm-close">✕</button></div>
-  <div class="mm-section" id="mm-auth-section">
-    <div class="mm-section-title">Account</div>
-    <div id="mm-auth-content"></div>
-  </div>
-  <div class="mm-section"><div class="mm-section-title">Search</div><div class="mm-search"><span class="search-icon">🔍</span><input type="text" id="mm-search-input" placeholder="Search businesses..." /></div></div>
-  <div class="mm-section"><div class="mm-section-title">Directory Stats</div><div class="mm-stats"><div class="mm-stat"><div class="mm-stat-num" id="mm-total-biz">24</div><div class="mm-stat-label">Listings</div></div><div class="mm-stat"><div class="mm-stat-num" id="mm-total-cat">15</div><div class="mm-stat-label">Categories</div></div><div class="mm-stat"><div class="mm-stat-num" id="mm-open-now">18</div><div class="mm-stat-label">Open</div></div></div></div>
-  <div class="mm-section"><div class="mm-section-title">Categories</div><div class="mm-categories" id="mm-categories"></div></div>
-  <div class="mm-section"><div class="mm-section-title">Quick Actions</div><button class="mm-list-btn" id="mm-list-biz-btn"><div class="mm-list-btn-icon">+</div><div class="mm-list-btn-text"><div class="mm-list-btn-title">List Your Business</div><div class="mm-list-btn-desc">Add your business to the directory</div></div></button></div>
-  <div class="mm-section"><div class="mm-section-title">View Options</div><div class="mm-view-btns"><button class="mm-view-btn" data-action="list"><span class="mm-view-btn-icon">📋</span>Business Directory</button><button class="mm-view-btn" data-action="reset"><span class="mm-view-btn-icon">🏠</span>Reset Camera View</button><button class="mm-view-btn" data-action="top"><span class="mm-view-btn-icon">⬆</span>Top Down View</button><button class="mm-view-btn" data-action="rotate"><span class="mm-view-btn-icon">🔄</span>Toggle Auto-Rotate</button><button class="mm-view-btn" data-action="daynight"><span class="mm-view-btn-icon">🌙</span>Toggle Day/Night</button></div></div>
+<div class="mm-header"><div class="mm-title">🏙 CityScope 3D</div><button class="mm-close" id="mm-close">✕</button></div>
+<div class="mm-section" id="mm-auth-section">
+<div class="mm-section-title">Account</div>
+<div id="mm-auth-content"></div>
+</div>
+<div class="mm-section"><div class="mm-section-title">Search</div><div class="mm-search"><span class="search-icon">🔍</span><input type="text" id="mm-search-input" placeholder="Search businesses..." /></div></div>
+<div class="mm-section"><div class="mm-section-title">Directory Stats</div><div class="mm-stats"><div class="mm-stat"><div class="mm-stat-num" id="mm-total-biz">24</div><div class="mm-stat-label">Listings</div></div><div class="mm-stat"><div class="mm-stat-num" id="mm-total-cat">15</div><div class="mm-stat-label">Categories</div></div><div class="mm-stat"><div class="mm-stat-num" id="mm-open-now">18</div><div class="mm-stat-label">Open</div></div></div></div>
+<div class="mm-section"><div class="mm-section-title">Categories</div><div class="mm-categories" id="mm-categories"></div></div>
+<div class="mm-section"><div class="mm-section-title">Quick Actions</div><button class="mm-list-btn" id="mm-list-biz-btn"><div class="mm-list-btn-icon">+</div><div class="mm-list-btn-text"><div class="mm-list-btn-title">List Your Business</div><div class="mm-list-btn-desc">Add your business to the directory</div></div></button></div>
+<div class="mm-section"><div class="mm-section-title">View Options</div><div class="mm-view-btns"><button class="mm-view-btn" data-action="list"><span class="mm-view-btn-icon">📋</span>Business Directory</button><button class="mm-view-btn" data-action="reset"><span class="mm-view-btn-icon">🏠</span>Reset Camera View</button><button class="mm-view-btn" data-action="top"><span class="mm-view-btn-icon">⬆</span>Top Down View</button><button class="mm-view-btn" data-action="rotate"><span class="mm-view-btn-icon">🔄</span>Toggle Auto-Rotate</button><button class="mm-view-btn" data-action="daynight"><span class="mm-view-btn-icon">🌙</span>Toggle Day/Night</button></div></div>
 </div>
 
 <div class="modal-overlay" id="login-modal">
-  <div class="modal">
-    <div class="modal-header">
-      <div><div class="modal-title" id="auth-modal-title">Welcome Back</div><div class="modal-subtitle" id="auth-modal-subtitle">Sign in to manage your businesses</div></div>
-      <button class="modal-close" id="auth-modal-close">✕</button>
-    </div>
-    <div class="modal-body">
-      <div class="auth-hero">
-        <div class="auth-hero-icon" id="auth-hero-icon">🔐</div>
-        <div class="auth-hero-title" id="auth-hero-title">Sign In</div>
-        <div class="auth-hero-sub" id="auth-hero-sub">Access your business dashboard</div>
-      </div>
-      <div class="auth-tabs" id="auth-tabs">
-        <button class="auth-tab active" data-tab="signin">Sign In</button>
-        <button class="auth-tab" data-tab="signup">Create Account</button>
-      </div>
-      <div class="auth-error" id="auth-error"></div>
-      <div class="auth-success" id="auth-success"></div>
-      <form id="auth-form" novalidate>
-        <div class="auth-form-group" id="auth-name-group" style="display:none">
-          <label class="form-label">Business Name <span class="required">*</span></label>
-          <input type="text" class="form-input" id="auth-name" placeholder="Your business or personal name" />
-        </div>
-        <div class="auth-form-group">
-          <label class="form-label">Email Address <span class="required">*</span></label>
-          <input type="email" class="form-input" id="auth-email" placeholder="you@example.com" required autocomplete="email" />
-        </div>
-        <div class="auth-form-group">
-          <label class="form-label">Password <span class="required">*</span></label>
-          <div class="password-wrap">
-            <input type="password" class="form-input" id="auth-password" placeholder="Min 8 chars with numbers, symbols & letters" required minlength="8" autocomplete="current-password" />
-            <button type="button" class="password-toggle" id="password-toggle">👁</button>
-          </div>
-          <div class="pwd-strength"><div class="pwd-strength-bar" id="pwd-strength-bar"></div></div>
-          <div class="pwd-strength-label" id="pwd-strength-label"></div>
-          <div class="pwd-requirements" id="pwd-requirements" style="display:none">
-            <div class="pwd-req-title">Password must contain:</div>
-            <ul class="pwd-req-list">
-              <li class="pwd-req-item" data-req="length"><span class="pwd-req-icon">✓</span> At least 8 characters</li>
-              <li class="pwd-req-item" data-req="upper"><span class="pwd-req-icon">✓</span> One uppercase letter (A-Z)</li>
-              <li class="pwd-req-item" data-req="lower"><span class="pwd-req-icon">✓</span> One lowercase letter (a-z)</li>
-              <li class="pwd-req-item" data-req="number"><span class="pwd-req-icon">✓</span> One number (0-9)</li>
-              <li class="pwd-req-item" data-req="symbol"><span class="pwd-req-icon">✓</span> One symbol (!@#$%^&*)</li>
-            </ul>
-          </div>
-        </div>
-        <div class="auth-form-group" id="auth-confirm-group" style="display:none">
-          <label class="form-label">Confirm Password <span class="required">*</span></label>
-          <div class="password-wrap">
-            <input type="password" class="form-input" id="auth-confirm" placeholder="Re-enter password" required minlength="8" autocomplete="new-password" />
-            <button type="button" class="password-toggle" id="confirm-toggle">👁</button>
-          </div>
-        </div>
-        <button type="submit" class="auth-submit" id="auth-submit">🔑 Sign In</button>
-        <button type="button" class="forgot-link" id="forgot-link" style="display:none">Forgot your password?</button>
-      </form>
-      <div class="auth-divider">Secure & Private</div>
-      <div style="text-align:center;font-size:11px;color:rgba(255,255,255,.35);line-height:1.5">
-        Your data is stored locally in your browser.<br>
-        No data is sent to external servers.
-      </div>
-    </div>
-  </div>
+<div class="modal">
+<div class="modal-header">
+<div><div class="modal-title" id="auth-modal-title">Welcome Back</div><div class="modal-subtitle" id="auth-modal-subtitle">Sign in to manage your businesses</div></div>
+<button class="modal-close" id="auth-modal-close">✕</button>
+</div>
+<div class="modal-body">
+<div class="auth-hero">
+<div class="auth-hero-icon" id="auth-hero-icon">🔐</div>
+<div class="auth-hero-title" id="auth-hero-title">Sign In</div>
+<div class="auth-hero-sub" id="auth-hero-sub">Access your business dashboard</div>
+</div>
+<div class="auth-tabs" id="auth-tabs">
+<button class="auth-tab active" data-tab="signin">Sign In</button>
+<button class="auth-tab" data-tab="signup">Create Account</button>
+</div>
+<div class="auth-error" id="auth-error"></div>
+<div class="auth-success" id="auth-success"></div>
+<form id="auth-form" novalidate>
+<div class="auth-form-group" id="auth-name-group" style="display:none">
+<label class="form-label">Business Name <span class="required">*</span></label>
+<input type="text" class="form-input" id="auth-name" placeholder="Your business or personal name" />
+</div>
+<div class="auth-form-group">
+<label class="form-label">Email Address <span class="required">*</span></label>
+<input type="email" class="form-input" id="auth-email" placeholder="you@example.com" required autocomplete="email" />
+</div>
+<div class="auth-form-group">
+<label class="form-label">Password <span class="required">*</span></label>
+<div class="password-wrap">
+<input type="password" class="form-input" id="auth-password" placeholder="Min 8 chars with numbers, symbols & letters" required minlength="8" autocomplete="current-password" />
+<button type="button" class="password-toggle" id="password-toggle">👁</button>
+</div>
+<div class="pwd-strength"><div class="pwd-strength-bar" id="pwd-strength-bar"></div></div>
+<div class="pwd-strength-label" id="pwd-strength-label"></div>
+<div class="pwd-requirements" id="pwd-requirements" style="display:none">
+<div class="pwd-req-title">Password must contain:</div>
+<ul class="pwd-req-list">
+<li class="pwd-req-item" data-req="length"><span class="pwd-req-icon">✓</span> At least 8 characters</li>
+<li class="pwd-req-item" data-req="upper"><span class="pwd-req-icon">✓</span> One uppercase letter (A-Z)</li>
+<li class="pwd-req-item" data-req="lower"><span class="pwd-req-icon">✓</span> One lowercase letter (a-z)</li>
+<li class="pwd-req-item" data-req="number"><span class="pwd-req-icon">✓</span> One number (0-9)</li>
+<li class="pwd-req-item" data-req="symbol"><span class="pwd-req-icon">✓</span> One symbol (!@#$%^&*)</li>
+</ul>
+</div>
+</div>
+<div class="auth-form-group" id="auth-confirm-group" style="display:none">
+<label class="form-label">Confirm Password <span class="required">*</span></label>
+<div class="password-wrap">
+<input type="password" class="form-input" id="auth-confirm" placeholder="Re-enter password" required minlength="8" autocomplete="new-password" />
+<button type="button" class="password-toggle" id="confirm-toggle">👁</button>
+</div>
+</div>
+<button type="submit" class="auth-submit" id="auth-submit">🔑 Sign In</button>
+<button type="button" class="forgot-link" id="forgot-link" style="display:none">Forgot your password?</button>
+</form>
+<div class="auth-divider">Secure & Private</div>
+<div style="text-align:center;font-size:11px;color:rgba(255,255,255,.35);line-height:1.5">
+Your data is stored locally in your browser.<br>
+No data is sent to external servers.
+</div>
+</div>
+</div>
 </div>
 
 <div class="modal-overlay" id="forgot-modal">
-  <div class="modal">
-    <div class="modal-header">
-      <div><div class="modal-title">Reset Password</div><div class="modal-subtitle">Recover access to your account</div></div>
-      <button class="modal-close" id="forgot-modal-close">✕</button>
-    </div>
-    <div class="modal-body">
-      <div class="auth-hero">
-        <div class="auth-hero-icon">🔑</div>
-        <div class="auth-hero-title">Forgot Password</div>
-        <div class="auth-hero-sub">We'll help you reset your password</div>
-      </div>
-      <div class="forgot-steps">
-        <div class="forgot-step active" id="forgot-step-1"></div>
-        <div class="forgot-step" id="forgot-step-2"></div>
-        <div class="forgot-step" id="forgot-step-3"></div>
-      </div>
-      <div class="auth-error" id="forgot-error"></div>
-      <div class="auth-success" id="forgot-success"></div>
-      <div class="forgot-step-content active" id="forgot-content-1">
-        <div class="auth-form-group">
-          <label class="form-label">Email Address <span class="required">*</span></label>
-          <input type="email" class="form-input" id="forgot-email" placeholder="Enter your registered email" required autocomplete="email" />
-        </div>
-        <button type="button" class="auth-submit" id="forgot-verify-btn">📧 Verify Email</button>
-        <button type="button" class="back-link" id="forgot-back-1">← Back to Sign In</button>
-      </div>
-      <div class="forgot-step-content" id="forgot-content-2">
-        <div style="background:rgba(99,102,241,.1);border:1px solid rgba(99,102,241,.25);border-radius:10px;padding:10px 12px;margin-bottom:12px;font-size:12px;color:#c4b5fd">
-          ✓ Account found: <strong id="forgot-user-name"></strong>
-        </div>
-        <div class="auth-form-group">
-          <label class="form-label">New Password <span class="required">*</span></label>
-          <div class="password-wrap">
-            <input type="password" class="form-input" id="forgot-new-password" placeholder="Create a strong password" required minlength="8" autocomplete="new-password" />
-            <button type="button" class="password-toggle" id="forgot-pwd-toggle">👁</button>
-          </div>
-          <div class="pwd-strength"><div class="pwd-strength-bar" id="forgot-pwd-strength-bar"></div></div>
-          <div class="pwd-strength-label" id="forgot-pwd-strength-label"></div>
-          <div class="pwd-requirements">
-            <div class="pwd-req-title">Password must contain:</div>
-            <ul class="pwd-req-list">
-              <li class="pwd-req-item" data-req="length"><span class="pwd-req-icon">✓</span> At least 8 characters</li>
-              <li class="pwd-req-item" data-req="upper"><span class="pwd-req-icon">✓</span> One uppercase letter (A-Z)</li>
-              <li class="pwd-req-item" data-req="lower"><span class="pwd-req-icon">✓</span> One lowercase letter (a-z)</li>
-              <li class="pwd-req-item" data-req="number"><span class="pwd-req-icon">✓</span> One number (0-9)</li>
-              <li class="pwd-req-item" data-req="symbol"><span class="pwd-req-icon">✓</span> One symbol (!@#$%^&*)</li>
-            </ul>
-          </div>
-        </div>
-        <div class="auth-form-group">
-          <label class="form-label">Confirm New Password <span class="required">*</span></label>
-          <div class="password-wrap">
-            <input type="password" class="form-input" id="forgot-confirm-password" placeholder="Re-enter new password" required minlength="8" autocomplete="new-password" />
-            <button type="button" class="password-toggle" id="forgot-confirm-toggle">👁</button>
-          </div>
-        </div>
-        <button type="button" class="auth-submit" id="forgot-reset-btn">🔐 Reset Password</button>
-        <button type="button" class="back-link" id="forgot-back-2">← Go back</button>
-      </div>
-      <div class="forgot-step-content" id="forgot-content-3">
-        <div style="text-align:center;padding:20px 0">
-          <div style="font-size:64px;margin-bottom:16px">✅</div>
-          <div style="font-size:18px;font-weight:700;margin-bottom:8px">Password Reset!</div>
-          <div style="font-size:13px;color:rgba(255,255,255,.5);margin-bottom:20px">Your password has been updated successfully. You can now sign in with your new password.</div>
-          <button type="button" class="auth-submit" id="forgot-done-btn">🔑 Sign In Now</button>
-        </div>
-      </div>
-    </div>
-  </div>
+<div class="modal">
+<div class="modal-header">
+<div><div class="modal-title">Reset Password</div><div class="modal-subtitle">Recover access to your account</div></div>
+<button class="modal-close" id="forgot-modal-close">✕</button>
+</div>
+<div class="modal-body">
+<div class="auth-hero">
+<div class="auth-hero-icon">🔑</div>
+<div class="auth-hero-title">Forgot Password</div>
+<div class="auth-hero-sub">We'll help you reset your password</div>
+</div>
+<div class="forgot-steps">
+<div class="forgot-step active" id="forgot-step-1"></div>
+<div class="forgot-step" id="forgot-step-2"></div>
+<div class="forgot-step" id="forgot-step-3"></div>
+</div>
+<div class="auth-error" id="forgot-error"></div>
+<div class="auth-success" id="forgot-success"></div>
+<div class="forgot-step-content active" id="forgot-content-1">
+<div class="auth-form-group">
+<label class="form-label">Email Address <span class="required">*</span></label>
+<input type="email" class="form-input" id="forgot-email" placeholder="Enter your registered email" required autocomplete="email" />
+</div>
+<button type="button" class="auth-submit" id="forgot-verify-btn">📧 Verify Email</button>
+<button type="button" class="back-link" id="forgot-back-1">← Back to Sign In</button>
+</div>
+<div class="forgot-step-content" id="forgot-content-2">
+<div style="background:rgba(99,102,241,.1);border:1px solid rgba(99,102,241,.25);border-radius:10px;padding:10px 12px;margin-bottom:12px;font-size:12px;color:#c4b5fd">
+✓ Account found: <strong id="forgot-user-name"></strong>
+</div>
+<div class="auth-form-group">
+<label class="form-label">New Password <span class="required">*</span></label>
+<div class="password-wrap">
+<input type="password" class="form-input" id="forgot-new-password" placeholder="Create a strong password" required minlength="8" autocomplete="new-password" />
+<button type="button" class="password-toggle" id="forgot-pwd-toggle">👁</button>
+</div>
+<div class="pwd-strength"><div class="pwd-strength-bar" id="forgot-pwd-strength-bar"></div></div>
+<div class="pwd-strength-label" id="forgot-pwd-strength-label"></div>
+<div class="pwd-requirements">
+<div class="pwd-req-title">Password must contain:</div>
+<ul class="pwd-req-list">
+<li class="pwd-req-item" data-req="length"><span class="pwd-req-icon">✓</span> At least 8 characters</li>
+<li class="pwd-req-item" data-req="upper"><span class="pwd-req-icon">✓</span> One uppercase letter (A-Z)</li>
+<li class="pwd-req-item" data-req="lower"><span class="pwd-req-icon">✓</span> One lowercase letter (a-z)</li>
+<li class="pwd-req-item" data-req="number"><span class="pwd-req-icon">✓</span> One number (0-9)</li>
+<li class="pwd-req-item" data-req="symbol"><span class="pwd-req-icon">✓</span> One symbol (!@#$%^&*)</li>
+</ul>
+</div>
+</div>
+<div class="auth-form-group">
+<label class="form-label">Confirm New Password <span class="required">*</span></label>
+<div class="password-wrap">
+<input type="password" class="form-input" id="forgot-confirm-password" placeholder="Re-enter new password" required minlength="8" autocomplete="new-password" />
+<button type="button" class="password-toggle" id="forgot-confirm-toggle">👁</button>
+</div>
+</div>
+<button type="button" class="auth-submit" id="forgot-reset-btn">🔐 Reset Password</button>
+<button type="button" class="back-link" id="forgot-back-2">← Go back</button>
+</div>
+<div class="forgot-step-content" id="forgot-content-3">
+<div style="text-align:center;padding:20px 0">
+<div style="font-size:64px;margin-bottom:16px">✅</div>
+<div style="font-size:18px;font-weight:700;margin-bottom:8px">Password Reset!</div>
+<div style="font-size:13px;color:rgba(255,255,255,.5);margin-bottom:20px">Your password has been updated successfully. You can now sign in with your new password.</div>
+<button type="button" class="auth-submit" id="forgot-done-btn">🔑 Sign In Now</button>
+</div>
+</div>
+</div>
+</div>
 </div>
 
 <div class="modal-overlay" id="list-modal-overlay">
-  <div class="modal">
-    <div class="modal-header"><div><div class="modal-title">✨ List Your Business</div><div class="modal-subtitle">Add your business to the 3D directory</div></div><button class="modal-close" id="modal-close">✕</button></div>
-    <div class="modal-body">
-      <form id="biz-form" novalidate>
-        <div class="form-section"><div class="form-section-title">Basic Information</div>
-          <div class="form-row single"><div class="form-group"><label class="form-label">Business Name <span class="required">*</span></label><input type="text" class="form-input" id="f-name" placeholder="e.g. Joe's Pizza" required /></div></div>
-          <div class="form-row"><div class="form-group"><label class="form-label">Category <span class="required">*</span></label><select class="form-select" id="f-category" required><option value="">Select...</option><option value="restaurant">🍽 Restaurant</option><option value="cafe">☕ Café</option><option value="shopping">🛍 Shopping</option><option value="health">💊 Health</option><option value="services">🔧 Services</option><option value="entertainment">🎭 Entertainment</option><option value="hotel">🏨 Hotels</option><option value="education">🎓 Education</option><option value="beauty">💅 Beauty & Spa</option><option value="automotive">🚗 Automotive</option><option value="realestate">🏠 Real Estate</option><option value="finance">💰 Finance</option><option value="sports">⚽ Sports</option><option value="arts">🎨 Arts & Culture</option><option value="pets">🐾 Pet Services</option><option value="home">🏡 Home Services</option></select></div><div class="form-group"><label class="form-label">Icon</label><div class="icon-picker" id="icon-picker"></div></div></div>
-          <div class="form-row single"><div class="form-group"><label class="form-label">Description <span class="required">*</span> <span style="color:rgba(255,255,255,.3);font-weight:400">(max 700 characters)</span></label><textarea class="form-textarea" id="f-desc" placeholder="Tell customers about your business..." maxlength="700" required></textarea><div class="desc-counter" id="desc-counter">0 / 700</div></div></div>
-        </div>
-        <div class="form-section"><div class="form-section-title">Contact & Location</div>
-          <div class="form-row"><div class="form-group"><label class="form-label">Phone <span class="required">*</span> <span style="color:rgba(255,255,255,.3);font-weight:400">(10 digits)</span></label><input type="tel" class="form-input" id="f-phone" placeholder="(555) 123-4567" maxlength="14" inputmode="tel" required /></div><div class="form-group"><label class="form-label">Rating (1-5)</label><input type="number" class="form-input" id="f-rating" min="1" max="5" step="0.1" placeholder="4.5" /></div></div>
-          <div class="form-row single"><div class="form-group"><label class="form-label">Address <span class="required">*</span></label><input type="text" class="form-input" id="f-address" placeholder="123 Main Street, City" required /></div></div>
-          <div class="form-row single"><div class="form-group"><label class="form-label">Website <span style="color:rgba(255,255,255,.3);font-weight:400">(optional)</span></label><input type="url" class="form-input" id="f-website" placeholder="https://www.example.com" /></div></div>
-        </div>
-        <div class="form-section"><div class="form-section-title">Business Hours</div><div id="hours-container"></div></div>
-        <div class="form-section"><div class="form-section-title">Status</div><div class="form-toggle"><div class="toggle-switch active" id="f-open-toggle"></div><div class="toggle-label">Currently Open</div></div></div>
-      </form>
-    </div>
-    <div class="modal-footer"><button class="modal-btn modal-btn-secondary" id="modal-cancel">Cancel</button><button class="modal-btn modal-btn-primary" id="modal-submit">✨ Add Business</button></div>
-  </div>
+<div class="modal">
+<div class="modal-header"><div><div class="modal-title">✨ List Your Business</div><div class="modal-subtitle">Add your business to the 3D directory</div></div><button class="modal-close" id="modal-close">✕</button></div>
+<div class="modal-body">
+<form id="biz-form" novalidate>
+<div class="form-section"><div class="form-section-title">Basic Information</div>
+<div class="form-row single"><div class="form-group"><label class="form-label">Business Name <span class="required">*</span></label><input type="text" class="form-input" id="f-name" placeholder="e.g. Joe's Pizza" required /></div></div>
+<div class="form-row"><div class="form-group"><label class="form-label">Category <span class="required">*</span></label><select class="form-select" id="f-category" required><option value="">Select...</option><option value="restaurant">🍽 Restaurant</option><option value="cafe">☕ Café</option><option value="shopping">🛍 Shopping</option><option value="health">💊 Health</option><option value="services">🔧 Services</option><option value="entertainment">🎭 Entertainment</option><option value="hotel">🏨 Hotels</option><option value="education">🎓 Education</option><option value="beauty">💅 Beauty & Spa</option><option value="automotive">🚗 Automotive</option><option value="realestate">🏠 Real Estate</option><option value="finance">💰 Finance</option><option value="sports">⚽ Sports</option><option value="arts">🎨 Arts & Culture</option><option value="pets">🐾 Pet Services</option><option value="home">🏡 Home Services</option></select></div><div class="form-group"><label class="form-label">Icon</label><div class="icon-picker" id="icon-picker"></div></div></div>
+<div class="form-row single"><div class="form-group"><label class="form-label">Description <span class="required">*</span> <span style="color:rgba(255,255,255,.3);font-weight:400">(max 700 characters)</span></label><textarea class="form-textarea" id="f-desc" placeholder="Tell customers about your business..." maxlength="700" required></textarea><div class="desc-counter" id="desc-counter">0 / 700</div></div></div>
+</div>
+<div class="form-section"><div class="form-section-title">Contact & Location</div>
+<div class="form-row"><div class="form-group"><label class="form-label">Phone <span class="required">*</span> <span style="color:rgba(255,255,255,.3);font-weight:400">(10 digits)</span></label><input type="tel" class="form-input" id="f-phone" placeholder="(555) 123-4567" maxlength="14" inputmode="tel" required /></div><div class="form-group"><label class="form-label">Rating (1-5)</label><input type="number" class="form-input" id="f-rating" min="1" max="5" step="0.1" placeholder="4.5" /></div></div>
+<div class="form-row single"><div class="form-group"><label class="form-label">Address <span class="required">*</span></label><input type="text" class="form-input" id="f-address" placeholder="123 Main Street, City" required /></div></div>
+<div class="form-row single"><div class="form-group"><label class="form-label">Website <span style="color:rgba(255,255,255,.3);font-weight:400">(optional)</span></label><input type="url" class="form-input" id="f-website" placeholder="https://www.example.com" /></div></div>
+</div>
+<div class="form-section"><div class="form-section-title">Business Hours</div><div id="hours-container"></div></div>
+<div class="form-section"><div class="form-section-title">Status</div><div class="form-toggle"><div class="toggle-switch active" id="f-open-toggle"></div><div class="toggle-label">Currently Open</div></div></div>
+</form>
+</div>
+<div class="modal-footer"><button class="modal-btn modal-btn-secondary" id="modal-cancel">Cancel</button><button class="modal-btn modal-btn-primary" id="modal-submit">✨ Add Business</button></div>
+</div>
 </div>
 
 <div class="toast" id="toast"><div class="toast-icon">✓</div><div class="toast-text"><div class="toast-title" id="toast-title">Success!</div><div class="toast-desc" id="toast-desc">Your business has been added.</div></div></div>
 
 <script>
-// ===== Minimal page-level state (kept separate from backend.js) =====
 const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent) || window.innerWidth < 768;
 const isLowEnd = isMobile && (navigator.hardwareConcurrency <= 4 || (navigator.deviceMemory && navigator.deviceMemory <= 4));
 const QUALITY = {
@@ -654,7 +752,249 @@ const QUALITY = {
   enableShadows: !isLowEnd
 };
 
-// ===== Categories (page-level, backend.js extends these) =====
+const AUTH_STORE = 'cityscope-users';
+const SESSION_STORE = 'cityscope-session';
+
+function hashPassword(pw) {
+  let hash = 0;
+  const salt = 'cityscope_salt_2024';
+  const str = salt + pw;
+  for (let i = 0; i < str.length; i++) {
+    hash = ((hash << 5) - hash) + str.charCodeAt(i);
+    hash = hash & hash;
+  }
+  return 'h_' + Math.abs(hash).toString(36) + '_' + pw.length;
+}
+
+function getUsers() { try { return JSON.parse(localStorage.getItem(AUTH_STORE)) || []; } catch(e) { return []; } }
+function saveUsers(users) { try { localStorage.setItem(AUTH_STORE, JSON.stringify(users)); } catch(e) {} }
+function getSession() { try { return JSON.parse(localStorage.getItem(SESSION_STORE)); } catch(e) { return null; } }
+function saveSession(session) { try { localStorage.setItem(SESSION_STORE, JSON.stringify(session)); } catch(e) {} }
+function clearSession() { try { localStorage.removeItem(SESSION_STORE); } catch(e) {} }
+function getCurrentUser() { const session = getSession(); if (!session) return null; const users = getUsers(); return users.find(u => u.email === session.email) || null; }
+
+function validatePassword(pw) {
+  const checks = { length: pw.length >= 8, upper: /[A-Z]/.test(pw), lower: /[a-z]/.test(pw), number: /[0-9]/.test(pw), symbol: /[!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?`~]/.test(pw) };
+  const score = Object.values(checks).filter(Boolean).length;
+  let strength = 'weak';
+  if (score >= 5) strength = 'strong'; else if (score >= 4) strength = 'good'; else if (score >= 3) strength = 'fair';
+  return { checks, score, strength, valid: score === 5 };
+}
+
+function updatePasswordUI(inputId, barId, labelId, reqContainerId) {
+  const input = document.getElementById(inputId);
+  const bar = document.getElementById(barId);
+  const label = document.getElementById(labelId);
+  const reqContainer = document.getElementById(reqContainerId);
+  if (!input) return;
+  const pw = input.value;
+  const result = validatePassword(pw);
+  if (reqContainer) reqContainer.style.display = pw.length > 0 ? 'block' : 'none';
+  if (reqContainer) { Object.entries(result.checks).forEach(([key, met]) => { const item = reqContainer.querySelector(`[data-req="${key}"]`); if (item) item.classList.toggle('met', met); }); }
+  if (bar) { bar.className = 'pwd-strength-bar'; if (pw.length > 0) bar.classList.add(result.strength); }
+  if (label) { if (pw.length === 0) label.textContent = ''; else { const labels = { weak: 'Weak', fair: 'Fair', good: 'Good', strong: 'Strong ✓' }; label.textContent = labels[result.strength]; label.style.color = { weak: '#ef4444', fair: '#f59e0b', good: '#3b82f6', strong: '#22c55e' }[result.strength]; } }
+  if (pw.length > 0) { input.classList.remove('invalid', 'valid'); if (result.valid) input.classList.add('valid'); else if (pw.length >= 8) input.classList.add('invalid'); } else { input.classList.remove('invalid', 'valid'); }
+}
+
+function registerUser(name, email, password) {
+  email = email.toLowerCase().trim();
+  const users = getUsers();
+  if (users.find(u => u.email === email)) return { success: false, error: 'An account with this email already exists.' };
+  const newUser = { id: Date.now(), name: name || email.split('@')[0], email, passwordHash: hashPassword(password), createdAt: new Date().toISOString(), businesses: [] };
+  users.push(newUser); saveUsers(users); saveSession({ email: newUser.email, loginAt: new Date().toISOString() });
+  return { success: true, user: newUser };
+}
+function loginUser(email, password) {
+  email = email.toLowerCase().trim();
+  const users = getUsers();
+  const user = users.find(u => u.email === email);
+  if (!user) return { success: false, error: 'No account found with this email.' };
+  if (user.passwordHash !== hashPassword(password)) return { success: false, error: 'Incorrect password. Please try again.' };
+  saveSession({ email: user.email, loginAt: new Date().toISOString() });
+  return { success: true, user };
+}
+function logoutUser() { clearSession(); updateAuthUI(); }
+function resetPassword(email, newPassword) {
+  email = email.toLowerCase().trim();
+  const users = getUsers();
+  const user = users.find(u => u.email === email);
+  if (!user) return { success: false, error: 'No account found with this email.' };
+  user.passwordHash = hashPassword(newPassword); saveUsers(users);
+  return { success: true };
+}
+
+function updateAuthUI() {
+  const user = getCurrentUser();
+  const desktopLoginBtn = document.getElementById('login-btn-desktop');
+  const desktopLogoutBtn = document.getElementById('desktop-logout-btn');
+  const userDisplay = document.getElementById('user-display');
+  const mmAuthContent = document.getElementById('mm-auth-content');
+  if (user) {
+    desktopLoginBtn.style.display = 'none';
+    desktopLogoutBtn.style.display = 'flex';
+    const initial = (user.name || user.email)[0].toUpperCase();
+    userDisplay.style.display = 'flex';
+    userDisplay.className = 'user-chip';
+    userDisplay.innerHTML = `<div class="user-avatar">${initial}</div><span>${user.name || user.email}</span>`;
+    mmAuthContent.innerHTML = `<div class="mm-user-card"><div class="mm-user-avatar">${initial}</div><div class="mm-user-info"><div class="mm-user-email">${user.name || user.email}</div><div class="mm-user-plan">📧 ${user.email}</div></div></div><button class="mm-logout-btn" id="mm-logout-btn">🚪 Sign Out</button>`;
+    document.getElementById('mm-logout-btn').addEventListener('click', async () => { await logoutUser(); showToast('Signed Out', 'You have been signed out successfully.'); });
+  } else {
+    desktopLoginBtn.style.display = 'flex';
+    desktopLogoutBtn.style.display = 'none';
+    userDisplay.style.display = 'none';
+    mmAuthContent.innerHTML = `<button class="mm-login-btn" id="mm-login-btn">🔑 Sign In / Register</button>`;
+    document.getElementById('mm-login-btn').addEventListener('click', () => { closeMobileMenu(); openAuthModal('signin'); });
+  }
+}
+
+let authMode = 'signin';
+function openAuthModal(mode = 'signin') {
+  authMode = mode;
+  document.getElementById('login-modal').classList.add('active');
+  switchAuthTab(mode);
+  document.getElementById('auth-error').classList.remove('show');
+  document.getElementById('auth-success').classList.remove('show');
+  document.getElementById('auth-form').reset();
+  const bar = document.getElementById('pwd-strength-bar');
+  const label = document.getElementById('pwd-strength-label');
+  if (bar) bar.className = 'pwd-strength-bar';
+  if (label) label.textContent = '';
+}
+function closeAuthModal() { document.getElementById('login-modal').classList.remove('active'); }
+function switchAuthTab(mode) {
+  authMode = mode;
+  document.querySelectorAll('.auth-tab').forEach(t => t.classList.toggle('active', t.dataset.tab === mode));
+  const isSignup = mode === 'signup';
+  document.getElementById('auth-name-group').style.display = isSignup ? 'block' : 'none';
+  document.getElementById('auth-confirm-group').style.display = isSignup ? 'block' : 'none';
+  document.getElementById('auth-modal-title').textContent = isSignup ? 'Create Account' : 'Welcome Back';
+  document.getElementById('auth-modal-subtitle').textContent = isSignup ? 'Register to list your business' : 'Sign in to manage your businesses';
+  document.getElementById('auth-hero-title').textContent = isSignup ? 'Join CityScope' : 'Sign In';
+  document.getElementById('auth-hero-sub').textContent = isSignup ? 'Start listing your business today' : 'Access your business dashboard';
+  document.getElementById('auth-hero-icon').textContent = isSignup ? '✨' : '🔐';
+  document.getElementById('auth-submit').textContent = isSignup ? '✨ Create Account' : '🔑 Sign In';
+  document.getElementById('auth-password').setAttribute('autocomplete', isSignup ? 'new-password' : 'current-password');
+  document.getElementById('auth-confirm').setAttribute('autocomplete', isSignup ? 'new-password' : 'current-password');
+  document.getElementById('forgot-link').style.display = isSignup ? 'none' : 'block';
+  document.getElementById('pwd-requirements').style.display = isSignup ? 'block' : 'none';
+  document.getElementById('auth-tabs').style.display = 'flex';
+  const bar = document.getElementById('pwd-strength-bar');
+  const label = document.getElementById('pwd-strength-label');
+  if (bar) bar.className = 'pwd-strength-bar';
+  if (label) label.textContent = '';
+  document.getElementById('auth-password').classList.remove('invalid', 'valid');
+  document.getElementById('auth-confirm').classList.remove('invalid', 'valid');
+}
+function showAuthError(msg) { const el = document.getElementById('auth-error'); el.textContent = msg; el.classList.add('show'); document.getElementById('auth-success').classList.remove('show'); setTimeout(() => el.classList.remove('show'), 6000); }
+function showAuthSuccess(msg) { const el = document.getElementById('auth-success'); el.textContent = msg; el.classList.add('show'); document.getElementById('auth-error').classList.remove('show'); setTimeout(() => el.classList.remove('show'), 4000); }
+
+let forgotStep = 1, forgotEmail = '';
+function openForgotModal() {
+  forgotStep = 1; forgotEmail = '';
+  document.getElementById('login-modal').classList.remove('active');
+  document.getElementById('forgot-modal').classList.add('active');
+  updateForgotStep();
+  document.getElementById('forgot-error').classList.remove('show');
+  document.getElementById('forgot-success').classList.remove('show');
+  document.getElementById('forgot-email').value = '';
+  document.getElementById('forgot-new-password').value = '';
+  document.getElementById('forgot-confirm-password').value = '';
+  const bar = document.getElementById('forgot-pwd-strength-bar');
+  const label = document.getElementById('forgot-pwd-strength-label');
+  if (bar) bar.className = 'pwd-strength-bar';
+  if (label) label.textContent = '';
+}
+function closeForgotModal() { document.getElementById('forgot-modal').classList.remove('active'); }
+function updateForgotStep() {
+  for (let i = 1; i <= 3; i++) { document.getElementById(`forgot-step-${i}`).classList.remove('active', 'done'); document.getElementById(`forgot-content-${i}`).classList.remove('active'); }
+  for (let i = 1; i < forgotStep; i++) document.getElementById(`forgot-step-${i}`).classList.add('done');
+  document.getElementById(`forgot-step-${forgotStep}`).classList.add('active');
+  document.getElementById(`forgot-content-${forgotStep}`).classList.add('active');
+}
+function showForgotError(msg) { const el = document.getElementById('forgot-error'); el.textContent = msg; el.classList.add('show'); document.getElementById('forgot-success').classList.remove('show'); setTimeout(() => el.classList.remove('show'), 6000); }
+
+function setupAuthModal() {
+  document.getElementById('login-btn-desktop').addEventListener('click', () => openAuthModal('signin'));
+  document.getElementById('desktop-logout-btn').addEventListener('click', async () => { await logoutUser(); showToast('Signed Out', 'You have been signed out successfully.'); });
+  document.getElementById('auth-modal-close').addEventListener('click', closeAuthModal);
+  document.getElementById('login-modal').addEventListener('click', e => { if(e.target.id === 'login-modal') closeAuthModal(); });
+  document.querySelectorAll('.auth-tab').forEach(tab => tab.addEventListener('click', () => switchAuthTab(tab.dataset.tab)));
+  const setupToggle = (toggleId, inputId) => { const toggle = document.getElementById(toggleId); if (!toggle) return; toggle.addEventListener('click', () => { const input = document.getElementById(inputId); input.type = input.type === 'password' ? 'text' : 'password'; }); };
+  setupToggle('password-toggle', 'auth-password');
+  setupToggle('confirm-toggle', 'auth-confirm');
+  const pwdInput = document.getElementById('auth-password');
+  if (pwdInput) pwdInput.addEventListener('input', () => updatePasswordUI('auth-password', 'pwd-strength-bar', 'pwd-strength-label', 'pwd-requirements'));
+  document.getElementById('forgot-link').addEventListener('click', openForgotModal);
+  document.getElementById('auth-form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const email = document.getElementById('auth-email').value.trim();
+    const password = document.getElementById('auth-password').value;
+    const confirm = document.getElementById('auth-confirm').value;
+    const name = document.getElementById('auth-name').value.trim();
+    if (!email) return showAuthError('Please enter your email address.');
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return showAuthError('Please enter a valid email address.');
+    if (!password) return showAuthError('Please enter a password.');
+    const pwdResult = validatePassword(password);
+    if (!pwdResult.valid) return showAuthError('Password must contain at least 8 characters with uppercase, lowercase, number, and symbol.');
+    if (authMode === 'signup') {
+      if (!name) return showAuthError('Please enter your name.');
+      if (password !== confirm) return showAuthError('Passwords do not match.');
+      if (typeof window._pageSignup === 'function') { window._pageSignup(name, email, password); return; }
+      const result = registerUser(name, email, password);
+      if (!result.success) return showAuthError(result.error);
+      closeAuthModal(); updateAuthUI();
+      showToast('Account Created!', `Welcome ${result.user.name}! You can now list businesses.`);
+    } else {
+      if (typeof window._pageLogin === 'function') { window._pageLogin(email, password); return; }
+      const result = loginUser(email, password);
+      if (!result.success) return showAuthError(result.error);
+      closeAuthModal(); updateAuthUI();
+      showToast('Welcome Back!', `Signed in as ${result.user.name}.`);
+    }
+  });
+}
+
+function setupForgotModal() {
+  document.getElementById('forgot-modal-close').addEventListener('click', closeForgotModal);
+  document.getElementById('forgot-modal').addEventListener('click', e => { if(e.target.id === 'forgot-modal') closeForgotModal(); });
+  document.getElementById('forgot-back-1').addEventListener('click', () => { closeForgotModal(); openAuthModal('signin'); });
+  document.getElementById('forgot-back-2').addEventListener('click', () => { forgotStep = 1; updateForgotStep(); document.getElementById('forgot-error').classList.remove('show'); document.getElementById('forgot-success').classList.remove('show'); });
+  document.getElementById('forgot-verify-btn').addEventListener('click', () => {
+    const email = document.getElementById('forgot-email').value.trim().toLowerCase();
+    if (!email) return showForgotError('Please enter your email address.');
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return showForgotError('Please enter a valid email address.');
+    const users = getUsers();
+    const user = users.find(u => u.email === email);
+    if (!user) return showForgotError('No account found with this email. Please check or create a new account.');
+    forgotEmail = email;
+    document.getElementById('forgot-user-name').textContent = user.name || user.email;
+    forgotStep = 2; updateForgotStep();
+    document.getElementById('forgot-error').classList.remove('show');
+  });
+  const forgotPwd = document.getElementById('forgot-new-password');
+  if (forgotPwd) forgotPwd.addEventListener('input', () => updatePasswordUI('forgot-new-password', 'forgot-pwd-strength-bar', 'forgot-pwd-strength-label', null));
+  const setupToggle = (toggleId, inputId) => { const toggle = document.getElementById(toggleId); if (!toggle) return; toggle.addEventListener('click', () => { const input = document.getElementById(inputId); input.type = input.type === 'password' ? 'text' : 'password'; }); };
+  setupToggle('forgot-pwd-toggle', 'forgot-new-password');
+  setupToggle('forgot-confirm-toggle', 'forgot-confirm-password');
+  document.getElementById('forgot-reset-btn').addEventListener('click', () => {
+    const newPassword = document.getElementById('forgot-new-password').value;
+    const confirmPassword = document.getElementById('forgot-confirm-password').value;
+    if (!newPassword) return showForgotError('Please enter a new password.');
+    const pwdResult = validatePassword(newPassword);
+    if (!pwdResult.valid) return showForgotError('Password must contain at least 8 characters with uppercase, lowercase, number, and symbol.');
+    if (newPassword !== confirmPassword) return showForgotError('Passwords do not match.');
+    const result = resetPassword(forgotEmail, newPassword);
+    if (!result.success) return showForgotError(result.error);
+    forgotStep = 3; updateForgotStep();
+    document.getElementById('forgot-error').classList.remove('show');
+  });
+  document.getElementById('forgot-done-btn').addEventListener('click', () => { closeForgotModal(); openAuthModal('signin'); showAuthSuccess('Password reset successful! Please sign in with your new password.'); });
+}
+
+function normalizeWebsite(url) { if (!url) return ''; url = url.trim(); if (!/^https?:\/\//i.test(url)) url = 'https://' + url; return url; }
+function formatWebsiteDisplay(url) { if (!url) return ''; try { const u = new URL(url); let host = u.hostname.replace(/^www\./, ''); let path = u.pathname; if (path === '/' || path === '') path = ''; return host + path; } catch(e) { return url; } }
+function isValidWebsite(url) { if (!url) return true; try { const u = new URL(url); return u.protocol === 'http:' || u.protocol === 'https:'; } catch(e) { return false; } }
+
 const categories=[
   {id:'all',name:'All',icon:'🏙',color:'#6366f1'},
   {id:'restaurant',name:'Restaurants',icon:'🍽',color:'#f97316'},
@@ -782,10 +1122,6 @@ function setupDescCounter() {
   updateCounter();
 }
 
-function normalizeWebsite(url) { if (!url) return ''; url = url.trim(); if (!/^https?:\/\//i.test(url)) url = 'https://' + url; return url; }
-function formatWebsiteDisplay(url) { if (!url) return ''; try { const u = new URL(url); let host = u.hostname.replace(/^www\./, ''); let path = u.pathname; if (path === '/' || path === '') path = ''; return host + path; } catch(e) { return url; } }
-function isValidWebsite(url) { if (!url) return true; try { const u = new URL(url); return u.protocol === 'http:' || u.protocol === 'https:'; } catch(e) { return false; } }
-
 function requireLogin(callback) { const user = getCurrentUser(); if (!user) { showToast('Sign In Required', 'Please sign in to list a business.', 'warning'); openAuthModal('signin'); return false; } if (callback) callback(user); return true; }
 
 submitBusiness=()=>{
@@ -880,6 +1216,209 @@ const SKIN_TONES = [0xffdbac, 0xf1c27d, 0xe0ac69, 0xc68642, 0x8d5524];
 
 businesses.forEach(b => { b.pos = getBlockPosition(b.blockIdx, b.slotIdx); });
 
+// ===== BILLBOARD SYSTEM =====
+const billboards = [];
+const billboardAds = [
+  { title: 'CityScope 3D', subtitle: 'List Your Business', tagline: 'Vijayawada\'s #1 Directory', color1: '#6366f1', color2: '#8b5cf6', icon: '🏙' },
+  { title: 'List Now!', subtitle: 'Reach Local Customers', tagline: 'Join 24+ Businesses', color1: '#10b981', color2: '#059669', icon: '✨' },
+  { title: 'Vijayawada', subtitle: 'Explore Local Gems', tagline: 'Restaurants • Shops • Services', color1: '#f97316', color2: '#ea580c', icon: '🌟' },
+  { title: 'Advertise Here', subtitle: 'Your Brand in 3D', tagline: 'Contact CityScope 3D', color1: '#ec4899', color2: '#db2777', icon: '📢' }
+];
+
+function createBillboardTexture(ad, width, height) {
+  const canvas = document.createElement('canvas');
+  canvas.width = width;
+  canvas.height = height;
+  const ctx = canvas.getContext('2d');
+
+  // Gradient background
+  const grad = ctx.createLinearGradient(0, 0, width, height);
+  grad.addColorStop(0, ad.color1);
+  grad.addColorStop(1, ad.color2);
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, width, height);
+
+  // Decorative border
+  ctx.strokeStyle = 'rgba(255,255,255,0.3)';
+  ctx.lineWidth = 8;
+  ctx.strokeRect(20, 20, width - 40, height - 40);
+
+  // Corner accents
+  ctx.fillStyle = 'rgba(255,255,255,0.15)';
+  ctx.beginPath();
+  ctx.arc(0, 0, 120, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.beginPath();
+  ctx.arc(width, height, 150, 0, Math.PI * 2);
+  ctx.fill();
+
+  // Icon
+  ctx.font = 'bold 180px serif';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillStyle = 'rgba(255,255,255,0.95)';
+  ctx.fillText(ad.icon, width / 2, 200);
+
+  // Title
+  ctx.font = 'bold 110px Inter, Arial, sans-serif';
+  ctx.fillStyle = '#ffffff';
+  ctx.shadowColor = 'rgba(0,0,0,0.5)';
+  ctx.shadowBlur = 15;
+  ctx.shadowOffsetX = 4;
+  ctx.shadowOffsetY = 4;
+  ctx.fillText(ad.title, width / 2, 400);
+
+  // Subtitle
+  ctx.font = 'bold 70px Inter, Arial, sans-serif';
+  ctx.fillStyle = '#fef08a';
+  ctx.shadowBlur = 10;
+  ctx.fillText(ad.subtitle, width / 2, 510);
+
+  // Tagline
+  ctx.font = 'italic 50px Inter, Arial, sans-serif';
+  ctx.fillStyle = 'rgba(255,255,255,0.9)';
+  ctx.shadowBlur = 5;
+  ctx.fillText(ad.tagline, width / 2, 600);
+
+  // Bottom badge
+  ctx.fillStyle = 'rgba(0,0,0,0.3)';
+  ctx.fillRect(0, height - 80, width, 80);
+  ctx.font = 'bold 36px Inter, Arial, sans-serif';
+  ctx.fillStyle = '#ffffff';
+  ctx.shadowBlur = 0;
+  ctx.fillText('🌐 cityscope3d.com', width / 2, height - 30);
+
+  const texture = new THREE.CanvasTexture(canvas);
+  texture.needsUpdate = true;
+  return texture;
+}
+
+function createBillboard(position, rotation, adIndex) {
+  const group = new THREE.Group();
+  const ad = billboardAds[adIndex % billboardAds.length];
+
+  // Pole
+  const poleMat = new THREE.MeshStandardMaterial({ color: 0x333344, metalness: 0.8, roughness: 0.3 });
+  const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.15, 8, 8), poleMat);
+  pole.position.y = 4;
+  if(QUALITY.enableShadows) pole.castShadow = true;
+  group.add(pole);
+
+  // Billboard frame
+  const frameMat = new THREE.MeshStandardMaterial({ color: 0x222233, metalness: 0.7, roughness: 0.3 });
+  const frame = new THREE.Mesh(new THREE.BoxGeometry(8.5, 5.5, 0.3), frameMat);
+  frame.position.y = 10;
+  if(QUALITY.enableShadows) frame.castShadow = true;
+  group.add(frame);
+
+  // Billboard screen (advertising content)
+  const texture = createBillboardTexture(ad, 1024, 768);
+  const screenMat = new THREE.MeshStandardMaterial({
+    map: texture,
+    emissive: new THREE.Color(ad.color1),
+    emissiveIntensity: 0.4,
+    roughness: 0.3,
+    metalness: 0.1
+  });
+  const screen = new THREE.Mesh(new THREE.PlaneGeometry(8, 5), screenMat);
+  screen.position.y = 10;
+  screen.position.z = 0.16;
+  group.add(screen);
+
+  // Glow light behind billboard
+  const glowLight = new THREE.PointLight(new THREE.Color(ad.color1), 0.8, 15);
+  glowLight.position.y = 10;
+  glowLight.position.z = 1;
+  group.add(glowLight);
+
+  // Support beams
+  const beamMat = new THREE.MeshStandardMaterial({ color: 0x444455, metalness: 0.7 });
+  const beam1 = new THREE.Mesh(new THREE.BoxGeometry(0.2, 3, 0.2), beamMat);
+  beam1.position.set(-3, 8.5, 0);
+  group.add(beam1);
+  const beam2 = new THREE.Mesh(new THREE.BoxGeometry(0.2, 3, 0.2), beamMat);
+  beam2.position.set(3, 8.5, 0);
+  group.add(beam2);
+
+  group.position.copy(position);
+  group.rotation.y = rotation;
+  group.userData = { screenMat, glowLight, ad };
+
+  scene.add(group);
+  billboards.push(group);
+  return group;
+}
+
+function createBillboards() {
+  // One landmark advertising tower at the exact city centre.
+  // Three vertical screens form a triangular, three-sided billboard.
+  const group = new THREE.Group();
+  const ad = billboardAds[0];
+  const frameMat = new THREE.MeshStandardMaterial({ color: 0x20243a, metalness: 0.82, roughness: 0.24 });
+  const trimMat = new THREE.MeshStandardMaterial({ color: 0x8b5cf6, emissive: 0x5b21b6, emissiveIntensity: 0.75, metalness: 0.7 });
+  const base = new THREE.Mesh(new THREE.CylinderGeometry(2.65, 3.1, 0.45, 3), frameMat);
+  base.position.y = 0.23;
+  base.rotation.y = Math.PI / 6;
+  group.add(base);
+  const mast = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.34, 8.6, 8), frameMat);
+  mast.position.y = 4.7;
+  group.add(mast);
+  const screenMats = [];
+  const glowLight = new THREE.PointLight(new THREE.Color(ad.color1), 1.5, 24);
+  glowLight.position.set(0, 7.3, 0);
+  group.add(glowLight);
+  for (let i = 0; i < 3; i++) {
+    const angle = i * (Math.PI * 2 / 3);
+    const panelGroup = new THREE.Group();
+    panelGroup.position.set(Math.sin(angle) * 2.15, 7.4, Math.cos(angle) * 2.15);
+    panelGroup.rotation.y = angle;
+    const frame = new THREE.Mesh(new THREE.BoxGeometry(6.2, 6.8, 0.28), frameMat);
+    panelGroup.add(frame);
+    const screenMat = new THREE.MeshStandardMaterial({
+      map: createBillboardTexture(billboardAds[i % billboardAds.length], 768, 768),
+      emissive: new THREE.Color(billboardAds[i % billboardAds.length].color1),
+      emissiveIntensity: 0.38, roughness: 0.28, metalness: 0.08
+    });
+    const screen = new THREE.Mesh(new THREE.PlaneGeometry(5.85, 6.45), screenMat);
+    screen.position.z = 0.155;
+    panelGroup.add(screen);
+    const topTrim = new THREE.Mesh(new THREE.BoxGeometry(6.35, 0.12, 0.36), trimMat);
+    topTrim.position.y = 3.42;
+    panelGroup.add(topTrim);
+    group.add(panelGroup);
+    screenMats.push(screenMat);
+  }
+  const crown = new THREE.Mesh(new THREE.ConeGeometry(1.05, 1.7, 3), trimMat);
+  crown.position.y = 11.7;
+  crown.rotation.y = Math.PI / 6;
+  group.add(crown);
+  group.position.set(0, 0, 0);
+  group.userData = { screenMats, glowLight, ad, isCentralTriangle: true };
+  group.userData.keepInRealCity = true;
+  scene.add(group);
+  billboards.push(group);
+}
+
+function animateBillboards(time) {
+  billboards.forEach((bb, idx) => {
+    // Gentle glow pulse
+    if (bb.userData.glowLight) {
+      const pulse = 0.6 + Math.sin(time * 2 + idx) * 0.3;
+      bb.userData.glowLight.intensity = pulse;
+    }
+    // Emissive intensity pulse
+    if (bb.userData.screenMat) {
+      bb.userData.screenMat.emissiveIntensity = 0.3 + Math.sin(time * 1.5 + idx) * 0.15;
+    }
+    if (bb.userData.screenMats) {
+      bb.userData.screenMats.forEach((mat, face) => {
+        mat.emissiveIntensity = 0.32 + Math.sin(time * 1.4 + face * 1.7) * 0.12;
+      });
+    }
+  });
+}
+
+// ===== 3D SCENE INIT =====
 function init() {
   try {
     clock = new THREE.Clock();
@@ -908,6 +1447,7 @@ function init() {
     createLights(); createGround(); createRoadNetwork();
     businesses.forEach(biz => createBuildingMesh(biz));
     createTrafficLights(); createParticles(); createEnvironment();
+    createBillboards(); // Existing procedural city and advertising billboards\n    loadBlenderCityModel();
     spawnCars(QUALITY.carCount); spawnHumans(QUALITY.humanCount);
     updateTrafficCounter();
     window.addEventListener('resize', onResize);
@@ -916,6 +1456,54 @@ function init() {
     setTimeout(() => document.getElementById('loading-screen').classList.add('hidden'), 1200);
     animate();
   } catch(err) { console.error('Init error:', err); document.getElementById('loading-screen').innerHTML = '<div style="color:#ef4444;padding:20px;text-align:center;max-width:400px">Error: '+err.message+'</div>'; }
+}
+
+// Real Vijayawada city model (compressed GLB, about 3 MB). Set to '' to use the built-in grid city only.
+const BLENDER_CITY_MODEL = 'assets/vijayawada-city.glb';
+const CITY_SCALE = 400;      // model is 0.2 units wide; x400 makes it 80 units, matching the ground
+const CITY_GROUND = 0.0054;  // model's street level, so streets sit at y = 0
+let realCity = null, gridLayer = [], realCityOn = true;
+function setCityMode(on) {
+  realCityOn = on;
+  if (realCity) realCity.visible = on;
+  gridLayer.forEach(o => { o.visible = !on; });
+  cars.forEach(c => { c.mesh.visible = !on; });
+  humans.forEach(h => { h.mesh.visible = !on; });
+  const b = document.getElementById('btn-city'); if (b) b.classList.toggle('active', on);
+}
+function loadBlenderCityModel() {
+  if (!BLENDER_CITY_MODEL || !THREE.GLTFLoader) return; // Built-in grid city stays as the fallback.
+  const loader = new THREE.GLTFLoader();
+  if (window.MeshoptDecoder) loader.setMeshoptDecoder(window.MeshoptDecoder);
+  gridLayer = scene.children.filter(o => !o.isLight && o !== particleSystem && !buildings.includes(o) && !o.userData.keepInRealCity);
+  loader.load(BLENDER_CITY_MODEL, (gltf) => {
+    const model = gltf.scene;
+    model.name = 'RealCityModel';
+    model.scale.setScalar(CITY_SCALE);
+    model.position.y = -CITY_GROUND * CITY_SCALE + 0.03;
+    model.traverse((n) => {
+      if (!n.isMesh) return;
+      n.castShadow = false; n.receiveShadow = false;
+      const m = n.material;
+      if (!n.geometry.attributes.normal) {
+        if (n.name === 'Terrain' || n.name === 'Water') n.geometry.computeVertexNormals(); else m.flatShading = true;
+      }
+      if (n.name === 'Buildings') m.color.set(0x9aa3c7);
+      if (m.emissive && m.color) m.emissive.copy(m.color).multiplyScalar(0.28);
+      m.needsUpdate = true;
+    });
+    scene.add(model);
+    realCity = model;
+    const btn = document.createElement('button');
+    btn.className = 'ctrl-btn active'; btn.id = 'btn-city'; btn.title = 'Real city / grid city'; btn.textContent = '🗺';
+    btn.addEventListener('click', () => setCityMode(!realCityOn));
+    document.getElementById('bottom-controls').appendChild(btn);
+    const mb = document.createElement('button');
+    mb.className = 'mm-view-btn'; mb.innerHTML = '<span class="mm-view-btn-icon">🗺</span>Real city / Grid city';
+    mb.addEventListener('click', () => { setCityMode(!realCityOn); closeMobileMenu(); });
+    document.querySelector('.mm-view-btns').appendChild(mb);
+    setCityMode(true);
+  }, undefined, (error) => console.warn('Vijayawada GLB could not be loaded; using the built-in 3D city.', error));
 }
 
 function createLights() {
@@ -938,13 +1526,11 @@ function createGround() {
   if(!isLowEnd) { const gridHelper = new THREE.GridHelper(80, 40, 0x1a1a3a, 0x111128); gridHelper.position.y = 0.01; scene.add(gridHelper); }
 }
 
-// FIXED: Zebra crossings always visible on mobile/tablet
 function createRoadNetwork() {
   const roadMat = new THREE.MeshStandardMaterial({ color: 0x1a1a2e, roughness: 0.85 });
   const sidewalkMat = new THREE.MeshStandardMaterial({ color: 0x2a2a45, roughness: 0.9 });
   const crosswalkMat = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.7 });
   const lineMat = new THREE.MeshBasicMaterial({ color: 0xfbbf24, transparent: true, opacity: 0.6 });
-  
   GRID_ROADS_Z.forEach(z => {
     const road = new THREE.Mesh(new THREE.PlaneGeometry(60, ROAD_WIDTH), roadMat);
     road.rotation.x = -Math.PI / 2; road.position.set(0, 0.02, z);
@@ -952,7 +1538,6 @@ function createRoadNetwork() {
     scene.add(road);
     const sw1 = new THREE.Mesh(new THREE.PlaneGeometry(60, 0.8), sidewalkMat); sw1.rotation.x = -Math.PI / 2; sw1.position.set(0, 0.04, z - ROAD_WIDTH/2 - 0.4); scene.add(sw1);
     const sw2 = new THREE.Mesh(new THREE.PlaneGeometry(60, 0.8), sidewalkMat); sw2.rotation.x = -Math.PI / 2; sw2.position.set(0, 0.04, z + ROAD_WIDTH/2 + 0.4); scene.add(sw2);
-    // Center dashed line - always visible
     for(let x = -28; x < 28; x += 2) {
       let atInt = false;
       GRID_ROADS_X.forEach(ix => { if(Math.abs(x - ix) < 2) atInt = true; });
@@ -961,7 +1546,6 @@ function createRoadNetwork() {
       dash.rotation.x = -Math.PI / 2; dash.position.set(x, 0.03, z); scene.add(dash);
     }
   });
-  
   GRID_ROADS_X.forEach(x => {
     const road = new THREE.Mesh(new THREE.PlaneGeometry(ROAD_WIDTH, 60), roadMat);
     road.rotation.x = -Math.PI / 2; road.position.set(x, 0.02, 0);
@@ -970,115 +1554,54 @@ function createRoadNetwork() {
     const sw1 = new THREE.Mesh(new THREE.PlaneGeometry(0.8, 60), sidewalkMat); sw1.rotation.x = -Math.PI / 2; sw1.position.set(x - ROAD_WIDTH/2 - 0.4, 0.04, 0); scene.add(sw1);
     const sw2 = new THREE.Mesh(new THREE.PlaneGeometry(0.8, 60), sidewalkMat); sw2.rotation.x = -Math.PI / 2; sw2.position.set(x + ROAD_WIDTH/2 + 0.4, 0.04, 0); scene.add(sw2);
   });
-  
-  // ZEBRA CROSSINGS - ALWAYS VISIBLE (simplified on mobile)
+  // ZEBRA CROSSINGS - ALWAYS VISIBLE
   const stripeCount = isMobile ? 4 : 6;
   const stripeWidth = isMobile ? 0.2 : 0.15;
   const stripeGap = isMobile ? 0.25 : 0.2;
-  
   GRID_ROADS_X.forEach(ix => {
     GRID_ROADS_Z.forEach(iz => {
       const cwOffset = ROAD_WIDTH/2 + 0.9;
-      // North/South crosswalks
       for(let s = 0; s < stripeCount; s++) {
         const offset = (s - (stripeCount-1)/2) * (stripeWidth + stripeGap);
         const stripe1 = new THREE.Mesh(new THREE.PlaneGeometry(stripeWidth, 0.7), crosswalkMat);
-        stripe1.rotation.x = -Math.PI / 2;
-        stripe1.position.set(ix + offset, 0.036, iz - cwOffset);
-        scene.add(stripe1);
+        stripe1.rotation.x = -Math.PI / 2; stripe1.position.set(ix + offset, 0.036, iz - cwOffset); scene.add(stripe1);
         const stripe2 = new THREE.Mesh(new THREE.PlaneGeometry(stripeWidth, 0.7), crosswalkMat);
-        stripe2.rotation.x = -Math.PI / 2;
-        stripe2.position.set(ix + offset, 0.036, iz + cwOffset);
-        scene.add(stripe2);
-      }
-      // East/West crosswalks
-      for(let s = 0; s < stripeCount; s++) {
-        const offset = (s - (stripeCount-1)/2) * (stripeWidth + stripeGap);
+        stripe2.rotation.x = -Math.PI / 2; stripe2.position.set(ix + offset, 0.036, iz + cwOffset); scene.add(stripe2);
         const stripe3 = new THREE.Mesh(new THREE.PlaneGeometry(0.7, stripeWidth), crosswalkMat);
-        stripe3.rotation.x = -Math.PI / 2;
-        stripe3.position.set(ix - cwOffset, 0.036, iz + offset);
-        scene.add(stripe3);
+        stripe3.rotation.x = -Math.PI / 2; stripe3.position.set(ix - cwOffset, 0.036, iz + offset); scene.add(stripe3);
         const stripe4 = new THREE.Mesh(new THREE.PlaneGeometry(0.7, stripeWidth), crosswalkMat);
-        stripe4.rotation.x = -Math.PI / 2;
-        stripe4.position.set(ix + cwOffset, 0.036, iz + offset);
-        scene.add(stripe4);
+        stripe4.rotation.x = -Math.PI / 2; stripe4.position.set(ix + cwOffset, 0.036, iz + offset); scene.add(stripe4);
       }
     });
   });
 }
 
-// FIXED: Traffic lights always visible with 4 corners, brighter, thicker poles
 function createTrafficLights() {
-  GRID_ROADS_X.forEach(ix => {
-    GRID_ROADS_Z.forEach(iz => {
-      const state = { phase: 'NS', timer: Math.random() * 6, cycleTime: 8 };
-      // Always use 4 corners for better visibility
-      const allCorners = [
-        { x: ix - ROAD_WIDTH/2 - 0.6, z: iz - ROAD_WIDTH/2 - 0.6 },
-        { x: ix + ROAD_WIDTH/2 + 0.6, z: iz - ROAD_WIDTH/2 - 0.6 },
-        { x: ix + ROAD_WIDTH/2 + 0.6, z: iz + ROAD_WIDTH/2 + 0.6 },
-        { x: ix - ROAD_WIDTH/2 - 0.6, z: iz + ROAD_WIDTH/2 + 0.6 }
-      ];
-      allCorners.forEach((c, ci) => {
-        const tlGroup = new THREE.Group();
-        // Thicker pole for visibility
-        const poleMat = new THREE.MeshStandardMaterial({ color: 0x222233, metalness: 0.6, roughness: 0.4 });
-        const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.08, 2.2, 8), poleMat);
-        pole.position.y = 1.1;
-        if(QUALITY.enableShadows) pole.castShadow = true;
-        tlGroup.add(pole);
-        // Housing with glow
-        const housingMat = new THREE.MeshStandardMaterial({ color: 0x111122, metalness: 0.7, roughness: 0.3, emissive: 0x111122, emissiveIntensity: 0.2 });
-        const housing = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.6, 0.14), housingMat);
-        housing.position.y = 2.3;
-        tlGroup.add(housing);
-        // Brighter lights
-        const redMat = new THREE.MeshBasicMaterial({ color: 0xff0000 });
-        const yellowMat = new THREE.MeshBasicMaterial({ color: 0xffff00 });
-        const greenMat = new THREE.MeshBasicMaterial({ color: 0x00ff44 });
-        const offMat = new THREE.MeshBasicMaterial({ color: 0x333333 });
-        
-        const red = new THREE.Mesh(new THREE.SphereGeometry(0.07, 8, 8), offMat.clone());
-        red.position.set(0, 2.45, 0.08);
-        tlGroup.add(red);
-        const yellow = new THREE.Mesh(new THREE.SphereGeometry(0.07, 8, 8), offMat.clone());
-        yellow.position.set(0, 2.3, 0.08);
-        tlGroup.add(yellow);
-        const green = new THREE.Mesh(new THREE.SphereGeometry(0.07, 8, 8), offMat.clone());
-        green.position.set(0, 2.15, 0.08);
-        tlGroup.add(green);
-        
-        // Small glow light for each signal
-        const glowRed = new THREE.PointLight(0xff0000, 0.3, 2);
-        glowRed.position.set(0, 2.45, 0.2);
-        tlGroup.add(glowRed);
-        const glowGreen = new THREE.PointLight(0x00ff44, 0.3, 2);
-        glowGreen.position.set(0, 2.15, 0.2);
-        tlGroup.add(glowGreen);
-        
-        tlGroup.position.set(c.x, 0, c.z);
-        scene.add(tlGroup);
-        trafficLights.push({ 
-          mesh: tlGroup, red, yellow, green, 
-          glowRed, glowGreen,
-          intersection: { x: ix, z: iz }, 
-          corner: ci, state, 
-          controlsDirection: (ci < 2) ? 'NS' : 'EW' 
-        });
-      });
+  GRID_ROADS_X.forEach(ix => { GRID_ROADS_Z.forEach(iz => {
+    const state = { phase: 'NS', timer: Math.random() * 6, cycleTime: 8 };
+    const allCorners = [{ x: ix - ROAD_WIDTH/2 - 0.6, z: iz - ROAD_WIDTH/2 - 0.6 },{ x: ix + ROAD_WIDTH/2 + 0.6, z: iz - ROAD_WIDTH/2 - 0.6 },{ x: ix + ROAD_WIDTH/2 + 0.6, z: iz + ROAD_WIDTH/2 + 0.6 },{ x: ix - ROAD_WIDTH/2 - 0.6, z: iz + ROAD_WIDTH/2 + 0.6 }];
+    allCorners.forEach((c, ci) => {
+      const tlGroup = new THREE.Group();
+      const poleMat = new THREE.MeshStandardMaterial({ color: 0x222233, metalness: 0.6, roughness: 0.4 });
+      const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.08, 2.2, 8), poleMat); pole.position.y = 1.1; if(QUALITY.enableShadows) pole.castShadow = true; tlGroup.add(pole);
+      const housingMat = new THREE.MeshStandardMaterial({ color: 0x111122, metalness: 0.7, roughness: 0.3, emissive: 0x111122, emissiveIntensity: 0.2 });
+      const housing = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.6, 0.14), housingMat); housing.position.y = 2.3; tlGroup.add(housing);
+      const offMat = new THREE.MeshBasicMaterial({ color: 0x333333 });
+      const red = new THREE.Mesh(new THREE.SphereGeometry(0.07, 8, 8), offMat.clone()); red.position.set(0, 2.45, 0.08); tlGroup.add(red);
+      const yellow = new THREE.Mesh(new THREE.SphereGeometry(0.07, 8, 8), offMat.clone()); yellow.position.set(0, 2.3, 0.08); tlGroup.add(yellow);
+      const green = new THREE.Mesh(new THREE.SphereGeometry(0.07, 8, 8), offMat.clone()); green.position.set(0, 2.15, 0.08); tlGroup.add(green);
+      const glowRed = new THREE.PointLight(0xff0000, 0.3, 2); glowRed.position.set(0, 2.45, 0.2); tlGroup.add(glowRed);
+      const glowGreen = new THREE.PointLight(0x00ff44, 0.3, 2); glowGreen.position.set(0, 2.15, 0.2); tlGroup.add(glowGreen);
+      tlGroup.position.set(c.x, 0, c.z); scene.add(tlGroup);
+      trafficLights.push({ mesh: tlGroup, red, yellow, green, glowRed, glowGreen, intersection: { x: ix, z: iz }, corner: ci, state, controlsDirection: (ci < 2) ? 'NS' : 'EW' });
     });
-  });
+  }); });
   document.getElementById('light-count').textContent = trafficLights.length;
 }
 
-// FIXED: Update traffic lights with glowing effect
 function updateTrafficLights(delta) {
   const intersections = {};
-  trafficLights.forEach(tl => { 
-    const key = `${tl.intersection.x},${tl.intersection.z}`; 
-    if(!intersections[key]) intersections[key] = []; 
-    intersections[key].push(tl); 
-  });
+  trafficLights.forEach(tl => { const key = `${tl.intersection.x},${tl.intersection.z}`; if(!intersections[key]) intersections[key] = []; intersections[key].push(tl); });
   Object.values(intersections).forEach(group => {
     const state = group[0].state;
     state.timer += delta;
@@ -1087,13 +1610,9 @@ function updateTrafficLights(delta) {
       const isGreen = tl.controlsDirection === state.phase;
       const timeLeft = state.cycleTime - state.timer;
       const isYellow = isGreen && timeLeft < 1.5;
-      
-      // Update light colors with glow
       tl.red.material.color.setHex(isGreen ? 0x440000 : 0xff2222);
       tl.yellow.material.color.setHex(isYellow ? 0xffff00 : 0x444400);
       tl.green.material.color.setHex((isGreen && !isYellow) ? 0x22ff44 : 0x004400);
-      
-      // Update glow intensity
       if(tl.glowRed) tl.glowRed.intensity = isGreen ? 0 : 0.5;
       if(tl.glowGreen) tl.glowGreen.intensity = (isGreen && !isYellow) ? 0.5 : 0;
     });
@@ -1513,102 +2032,13 @@ function animate() {
   updateTrafficLights(delta);
   updateCars(delta);
   updateHumans(delta, time);
+  animateBillboards(time); // NEW: Animate billboards
   renderer.render(scene, camera);
   if(!isMobile) updateMinimap();
 }
 
 function onResize() { camera.aspect = window.innerWidth / window.innerHeight; camera.updateProjectionMatrix(); renderer.setSize(window.innerWidth, window.innerHeight); }
 
-// ===== Page-level auth UI (backend.js overrides getCurrentUser / logoutUser) =====
-let authMode = 'signin';
-function openAuthModal(mode = 'signin') {
-  authMode = mode;
-  document.getElementById('login-modal').classList.add('active');
-  switchAuthTab(mode);
-  document.getElementById('auth-error').classList.remove('show');
-  document.getElementById('auth-success').classList.remove('show');
-  document.getElementById('auth-form').reset();
-  const bar = document.getElementById('pwd-strength-bar');
-  const label = document.getElementById('pwd-strength-label');
-  if (bar) bar.className = 'pwd-strength-bar';
-  if (label) label.textContent = '';
-}
-function closeAuthModal() { document.getElementById('login-modal').classList.remove('active'); }
-function switchAuthTab(mode) {
-  authMode = mode;
-  document.querySelectorAll('.auth-tab').forEach(t => t.classList.toggle('active', t.dataset.tab === mode));
-  const isSignup = mode === 'signup';
-  document.getElementById('auth-name-group').style.display = isSignup ? 'block' : 'none';
-  document.getElementById('auth-confirm-group').style.display = isSignup ? 'block' : 'none';
-  document.getElementById('auth-modal-title').textContent = isSignup ? 'Create Account' : 'Welcome Back';
-  document.getElementById('auth-modal-subtitle').textContent = isSignup ? 'Register to list your business' : 'Sign in to manage your businesses';
-  document.getElementById('auth-hero-title').textContent = isSignup ? 'Join CityScope' : 'Sign In';
-  document.getElementById('auth-hero-sub').textContent = isSignup ? 'Start listing your business today' : 'Access your business dashboard';
-  document.getElementById('auth-hero-icon').textContent = isSignup ? '✨' : '🔐';
-  document.getElementById('auth-submit').textContent = isSignup ? '✨ Create Account' : '🔑 Sign In';
-  document.getElementById('auth-password').setAttribute('autocomplete', isSignup ? 'new-password' : 'current-password');
-  document.getElementById('auth-confirm').setAttribute('autocomplete', isSignup ? 'new-password' : 'current-password');
-  document.getElementById('forgot-link').style.display = isSignup ? 'none' : 'block';
-  document.getElementById('pwd-requirements').style.display = isSignup ? 'block' : 'none';
-  document.getElementById('auth-tabs').style.display = 'flex';
-  const bar = document.getElementById('pwd-strength-bar');
-  const label = document.getElementById('pwd-strength-label');
-  if (bar) bar.className = 'pwd-strength-bar';
-  if (label) label.textContent = '';
-  document.getElementById('auth-password').classList.remove('invalid', 'valid');
-  document.getElementById('auth-confirm').classList.remove('invalid', 'valid');
-}
-function showAuthError(msg) { const el = document.getElementById('auth-error'); el.textContent = msg; el.classList.add('show'); document.getElementById('auth-success').classList.remove('show'); setTimeout(() => el.classList.remove('show'), 6000); }
-function showAuthSuccess(msg) { const el = document.getElementById('auth-success'); el.textContent = msg; el.classList.add('show'); document.getElementById('auth-error').classList.remove('show'); setTimeout(() => el.classList.remove('show'), 4000); }
-
-let forgotStep = 1, forgotEmail = '';
-function openForgotModal() {
-  forgotStep = 1; forgotEmail = '';
-  document.getElementById('login-modal').classList.remove('active');
-  document.getElementById('forgot-modal').classList.add('active');
-  updateForgotStep();
-  document.getElementById('forgot-error').classList.remove('show');
-  document.getElementById('forgot-success').classList.remove('show');
-  document.getElementById('forgot-email').value = '';
-  document.getElementById('forgot-new-password').value = '';
-  document.getElementById('forgot-confirm-password').value = '';
-  const bar = document.getElementById('forgot-pwd-strength-bar');
-  const label = document.getElementById('forgot-pwd-strength-label');
-  if (bar) bar.className = 'pwd-strength-bar';
-  if (label) label.textContent = '';
-}
-function closeForgotModal() { document.getElementById('forgot-modal').classList.remove('active'); }
-function updateForgotStep() {
-  for (let i = 1; i <= 3; i++) { document.getElementById(`forgot-step-${i}`).classList.remove('active', 'done'); document.getElementById(`forgot-content-${i}`).classList.remove('active'); }
-  for (let i = 1; i < forgotStep; i++) document.getElementById(`forgot-step-${i}`).classList.add('done');
-  document.getElementById(`forgot-step-${forgotStep}`).classList.add('active');
-  document.getElementById(`forgot-content-${forgotStep}`).classList.add('active');
-}
-function showForgotError(msg) { const el = document.getElementById('forgot-error'); el.textContent = msg; el.classList.add('show'); document.getElementById('forgot-success').classList.remove('show'); setTimeout(() => el.classList.remove('show'), 6000); }
-
-function validatePassword(pw) {
-  const checks = { length: pw.length >= 8, upper: /[A-Z]/.test(pw), lower: /[a-z]/.test(pw), number: /[0-9]/.test(pw), symbol: /[!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?`~]/.test(pw) };
-  const score = Object.values(checks).filter(Boolean).length;
-  let strength = 'weak';
-  if (score >= 5) strength = 'strong'; else if (score >= 4) strength = 'good'; else if (score >= 3) strength = 'fair';
-  return { checks, score, strength, valid: score === 5 };
-}
-function updatePasswordUI(inputId, barId, labelId, reqContainerId) {
-  const input = document.getElementById(inputId);
-  const bar = document.getElementById(barId);
-  const label = document.getElementById(labelId);
-  const reqContainer = document.getElementById(reqContainerId);
-  if (!input) return;
-  const pw = input.value;
-  const result = validatePassword(pw);
-  if (reqContainer) reqContainer.style.display = pw.length > 0 ? 'block' : 'none';
-  if (reqContainer) { Object.entries(result.checks).forEach(([key, met]) => { const item = reqContainer.querySelector(`[data-req="${key}"]`); if (item) item.classList.toggle('met', met); }); }
-  if (bar) { bar.className = 'pwd-strength-bar'; if (pw.length > 0) bar.classList.add(result.strength); }
-  if (label) { if (pw.length === 0) label.textContent = ''; else { const labels = { weak: 'Weak', fair: 'Fair', good: 'Good', strong: 'Strong ✓' }; label.textContent = labels[result.strength]; label.style.color = { weak: '#ef4444', fair: '#f59e0b', good: '#3b82f6', strong: '#22c55e' }[result.strength]; } }
-  if (pw.length > 0) { input.classList.remove('invalid', 'valid'); if (result.valid) input.classList.add('valid'); else if (pw.length >= 8) input.classList.add('invalid'); } else { input.classList.remove('invalid', 'valid'); }
-}
-
-// Page-level auth UI (backend.js overrides getCurrentUser / logoutUser)
 function updateAuthUI() {
   const user = getCurrentUser();
   const desktopLoginBtn = document.getElementById('login-btn-desktop');
@@ -1632,99 +2062,6 @@ function updateAuthUI() {
     document.getElementById('mm-login-btn').addEventListener('click', () => { closeMobileMenu(); openAuthModal('signin'); });
   }
 }
-
-function setupAuthModal() {
-  document.getElementById('login-btn-desktop').addEventListener('click', () => openAuthModal('signin'));
-  document.getElementById('desktop-logout-btn').addEventListener('click', async () => { await logoutUser(); showToast('Signed Out', 'You have been signed out successfully.'); });
-  document.getElementById('auth-modal-close').addEventListener('click', closeAuthModal);
-  document.getElementById('login-modal').addEventListener('click', e => { if(e.target.id === 'login-modal') closeAuthModal(); });
-  document.querySelectorAll('.auth-tab').forEach(tab => tab.addEventListener('click', () => switchAuthTab(tab.dataset.tab)));
-  const setupToggle = (toggleId, inputId) => { const toggle = document.getElementById(toggleId); if (!toggle) return; toggle.addEventListener('click', () => { const input = document.getElementById(inputId); input.type = input.type === 'password' ? 'text' : 'password'; }); };
-  setupToggle('password-toggle', 'auth-password');
-  setupToggle('confirm-toggle', 'auth-confirm');
-  const pwdInput = document.getElementById('auth-password');
-  if (pwdInput) pwdInput.addEventListener('input', () => updatePasswordUI('auth-password', 'pwd-strength-bar', 'pwd-strength-label', 'pwd-requirements'));
-  document.getElementById('forgot-link').addEventListener('click', openForgotModal);
-  document.getElementById('auth-form').addEventListener('submit', (e) => {
-    e.preventDefault();
-    const email = document.getElementById('auth-email').value.trim();
-    const password = document.getElementById('auth-password').value;
-    const confirm = document.getElementById('auth-confirm').value;
-    const name = document.getElementById('auth-name').value.trim();
-    if (!email) return showAuthError('Please enter your email address.');
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return showAuthError('Please enter a valid email address.');
-    if (!password) return showAuthError('Please enter a password.');
-    const pwdResult = validatePassword(password);
-    if (!pwdResult.valid) return showAuthError('Password must contain at least 8 characters with uppercase, lowercase, number, and symbol.');
-    if (authMode === 'signup') {
-      if (!name) return showAuthError('Please enter your name.');
-      if (password !== confirm) return showAuthError('Passwords do not match.');
-      if (typeof window._pageSignup === 'function') { window._pageSignup(name, email, password); return; }
-      const result = registerUser(name, email, password);
-      if (!result.success) return showAuthError(result.error);
-      closeAuthModal(); updateAuthUI();
-      showToast('Account Created!', `Welcome ${result.user.name}! You can now list businesses.`);
-    } else {
-      if (typeof window._pageLogin === 'function') { window._pageLogin(email, password); return; }
-      const result = loginUser(email, password);
-      if (!result.success) return showAuthError(result.error);
-      closeAuthModal(); updateAuthUI();
-      showToast('Welcome Back!', `Signed in as ${result.user.name}.`);
-    }
-  });
-}
-
-function setupForgotModal() {
-  document.getElementById('forgot-modal-close').addEventListener('click', closeForgotModal);
-  document.getElementById('forgot-modal').addEventListener('click', e => { if(e.target.id === 'forgot-modal') closeForgotModal(); });
-  document.getElementById('forgot-back-1').addEventListener('click', () => { closeForgotModal(); openAuthModal('signin'); });
-  document.getElementById('forgot-back-2').addEventListener('click', () => { forgotStep = 1; updateForgotStep(); document.getElementById('forgot-error').classList.remove('show'); document.getElementById('forgot-success').classList.remove('show'); });
-  document.getElementById('forgot-verify-btn').addEventListener('click', () => {
-    const email = document.getElementById('forgot-email').value.trim().toLowerCase();
-    if (!email) return showForgotError('Please enter your email address.');
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return showForgotError('Please enter a valid email address.');
-    const users = getUsers();
-    const user = users.find(u => u.email === email);
-    if (!user) return showForgotError('No account found with this email. Please check or create a new account.');
-    forgotEmail = email;
-    document.getElementById('forgot-user-name').textContent = user.name || user.email;
-    forgotStep = 2; updateForgotStep();
-    document.getElementById('forgot-error').classList.remove('show');
-  });
-  const forgotPwd = document.getElementById('forgot-new-password');
-  if (forgotPwd) forgotPwd.addEventListener('input', () => updatePasswordUI('forgot-new-password', 'forgot-pwd-strength-bar', 'forgot-pwd-strength-label', null));
-  const setupToggle = (toggleId, inputId) => { const toggle = document.getElementById(toggleId); if (!toggle) return; toggle.addEventListener('click', () => { const input = document.getElementById(inputId); input.type = input.type === 'password' ? 'text' : 'password'; }); };
-  setupToggle('forgot-pwd-toggle', 'forgot-new-password');
-  setupToggle('forgot-confirm-toggle', 'forgot-confirm-password');
-  document.getElementById('forgot-reset-btn').addEventListener('click', () => {
-    const newPassword = document.getElementById('forgot-new-password').value;
-    const confirmPassword = document.getElementById('forgot-confirm-password').value;
-    if (!newPassword) return showForgotError('Please enter a new password.');
-    const pwdResult = validatePassword(newPassword);
-    if (!pwdResult.valid) return showForgotError('Password must contain at least 8 characters with uppercase, lowercase, number, and symbol.');
-    if (newPassword !== confirmPassword) return showForgotError('Passwords do not match.');
-    const result = resetPassword(forgotEmail, newPassword);
-    if (!result.success) return showForgotError(result.error);
-    forgotStep = 3; updateForgotStep();
-    document.getElementById('forgot-error').classList.remove('show');
-  });
-  document.getElementById('forgot-done-btn').addEventListener('click', () => { closeForgotModal(); openAuthModal('signin'); showAuthSuccess('Password reset successful! Please sign in with your new password.'); });
-}
-
-// Page-level auth storage (backend.js replaces these with Supabase)
-const AUTH_STORE = 'cityscope-users';
-const SESSION_STORE = 'cityscope-session';
-function hashPassword(pw) { let hash = 0; const salt = 'cityscope_salt_2024'; const str = salt + pw; for (let i = 0; i < str.length; i++) { hash = ((hash << 5) - hash) + str.charCodeAt(i); hash = hash & hash; } return 'h_' + Math.abs(hash).toString(36) + '_' + pw.length; }
-function getUsers() { try { return JSON.parse(localStorage.getItem(AUTH_STORE)) || []; } catch(e) { return []; } }
-function saveUsers(users) { try { localStorage.setItem(AUTH_STORE, JSON.stringify(users)); } catch(e) {} }
-function getSession() { try { return JSON.parse(localStorage.getItem(SESSION_STORE)); } catch(e) { return null; } }
-function saveSession(session) { try { localStorage.setItem(SESSION_STORE, JSON.stringify(session)); } catch(e) {} }
-function clearSession() { try { localStorage.removeItem(SESSION_STORE); } catch(e) {} }
-function getCurrentUser() { const session = getSession(); if (!session) return null; const users = getUsers(); return users.find(u => u.email === session.email) || null; }
-function registerUser(name, email, password) { email = email.toLowerCase().trim(); const users = getUsers(); if (users.find(u => u.email === email)) return { success: false, error: 'An account with this email already exists.' }; const newUser = { id: Date.now(), name: name || email.split('@')[0], email, passwordHash: hashPassword(password), createdAt: new Date().toISOString(), businesses: [] }; users.push(newUser); saveUsers(users); saveSession({ email: newUser.email, loginAt: new Date().toISOString() }); return { success: true, user: newUser }; }
-function loginUser(email, password) { email = email.toLowerCase().trim(); const users = getUsers(); const user = users.find(u => u.email === email); if (!user) return { success: false, error: 'No account found with this email.' }; if (user.passwordHash !== hashPassword(password)) return { success: false, error: 'Incorrect password. Please try again.' }; saveSession({ email: user.email, loginAt: new Date().toISOString() }); return { success: true, user }; }
-function logoutUser() { clearSession(); updateAuthUI(); }
-function resetPassword(email, newPassword) { email = email.toLowerCase().trim(); const users = getUsers(); const user = users.find(u => u.email === email); if (!user) return { success: false, error: 'No account found with this email.' }; user.passwordHash = hashPassword(newPassword); saveUsers(users); return { success: true }; }
 
 buildCategoryBar();
 buildBusinessList();
