@@ -1,10 +1,10 @@
 /* EDIT ONLY THIS BLOCK. These details appear on every page. */
 const SITE = {
   name: 'CityScope 3D',
-  owner: 'YOUR NAME OR BUSINESS NAME',
-  email: 'youremail@example.com',
-  phone: '+91 00000 00000',
-  whatsapp: '910000000000',          // country code + number, no + or spaces
+  owner: 'CityScope 3D',
+  email: 'kurmadigital369@gmail.com',
+  phone: '+91 90146 63217',
+  whatsapp: '919014663217',          // country code + number, no + or spaces
   address: 'Vijayawada, Andhra Pradesh, India'
 };
 document.querySelectorAll('[data-site]').forEach(e => { e.textContent = SITE[e.dataset.site] || ''; });
