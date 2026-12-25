@@ -1,0 +1,27 @@
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#0a0a1a;color:#e5e7eb;line-height:1.75;min-height:100vh;display:flex;flex-direction:column}
+a{color:#a78bfa}a:hover{color:#c4b5fd}
+header{background:rgba(10,10,26,.95);border-bottom:1px solid rgba(99,102,241,.2);position:sticky;top:0;z-index:10}
+.bar{max-width:980px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;font-size:17px;background:linear-gradient(135deg,#6366f1,#a78bfa);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.brand i{font-style:normal;-webkit-text-fill-color:initial;width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#6366f1,#8b5cf6);display:inline-flex;align-items:center;justify-content:center}
+nav{margin-left:auto;display:flex;gap:6px 14px;flex-wrap:wrap;font-size:13px}
+nav a{text-decoration:none;color:#c4b5fd}
+nav a.on{color:#fff;font-weight:600}
+.open{background:linear-gradient(135deg,#10b981,#059669);color:#fff!important;padding:7px 14px;border-radius:10px;font-weight:600}
+main{max-width:820px;width:100%;margin:0 auto;padding:36px 20px 60px;flex:1}
+h1{font-size:32px;line-height:1.25;margin-bottom:6px;color:#fff}
+.meta{font-size:13px;color:#9ca3af;margin-bottom:28px}
+h2{font-size:20px;color:#fff;margin:30px 0 8px}
+p,li{font-size:15.5px;color:#d1d5db}p{margin-bottom:12px}
+ul{margin:0 0 14px 22px}li{margin-bottom:6px}
+.card{background:rgba(99,102,241,.08);border:1px solid rgba(99,102,241,.25);border-radius:14px;padding:18px 20px;margin:16px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:18px 0}
+.note{font-size:13px;color:#9ca3af;border-left:3px solid #6366f1;padding-left:12px;margin:22px 0}
+form label{display:block;font-size:13px;color:#9ca3af;margin:12px 0 4px}
+input,textarea,select{width:100%;padding:12px 14px;border-radius:10px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.05);color:#fff;font:inherit;font-size:15px}
+textarea{min-height:130px;resize:vertical}
+button.go{margin-top:16px;padding:13px 22px;border:0;border-radius:12px;background:linear-gradient(135deg,#6366f1,#8b5cf6);color:#fff;font-weight:600;font-size:15px;cursor:pointer}
+footer{border-top:1px solid rgba(99,102,241,.2);background:rgba(10,10,26,.95);padding:22px 20px;font-size:13px;color:#9ca3af;text-align:center}
+footer a{margin:0 8px;text-decoration:none;display:inline-block;padding:3px 0}
+@media(max-width:560px){h1{font-size:26px}nav{margin-left:0}}
