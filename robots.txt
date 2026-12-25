@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://kurmadigital369.github.io/CityScope3d/sitemap.xml
+Sitemap: https://kurmadigital369.github.io/CityScope/sitemap.xml
